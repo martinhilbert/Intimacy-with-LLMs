@@ -27,9 +27,12 @@ if __name__ == '__main__':
         config = yaml.safe_load(file) 
 
     config = SimpleNamespace(**config)
+    
     mm = ModelManager(config, 'gpt2-xl')
     conv_manager = ConversationManager(config, mm)
+    
     conv_manager.ask_question('What is 10 + 10?')
+    
     history = conv_manager.get_history()
     
     for question, response in history:
