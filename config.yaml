@@ -1,0 +1,5 @@
+dataset:
+  root_dir: 'data/jiaxin_data'
+  train_dir: 'final_train.txt'
+  test_dir: 'final_test.txt'
+  val_dir: 'final_val.txt'
