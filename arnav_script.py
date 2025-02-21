@@ -117,20 +117,19 @@ def calculate_lexical_complexity(text):
 
 def get_metrics(text):
     """
-    Compute and return all metrics for a single text as a dictionary.
+    Compute and return all metrics for a single text as a flat dictionary.
+    Removed hedge counts and total hedges, and flattened emotional intensity.
     """
-    hedge_counts, total_hedges = count_hedging_frequency(text)
     normalized_hedge = get_normalized_hedging_frequency(text)
     pronoun_ratio = get_pronoun_usage(text)
     emotional_intensity = calculate_emotional_intensity(text)
     lexical_complexity = calculate_lexical_complexity(text)
 
     return {
-        "hedge_counts": hedge_counts,
-        "total_hedges": total_hedges,
         "normalized_hedging_frequency": normalized_hedge,
         "pronoun_usage": pronoun_ratio,
-        "emotional_intensity": emotional_intensity,
+        "emotion_strength": emotional_intensity["emotion_strength"],
+        "emotion_polarity": emotional_intensity["emotion_polarity"],
         "lexical_complexity": lexical_complexity
     }
 
@@ -176,14 +175,13 @@ def main():
     results = []
     for text in texts:
         metrics = get_metrics(text)
-        results.append({
-            "text": text,
-            "metrics": metrics
-        })
-
-    # If the user requested metrics only, remove the text from the output.
-    if args.metrics_only:
-        results = [entry["metrics"] for entry in results]
+        if args.metrics_only:
+            results.append(metrics)
+        else:
+            # Merge the text and metrics into one flat dictionary.
+            entry = {"text": text}
+            entry.update(metrics)
+            results.append(entry)
 
     output_json = json.dumps(results, indent=2)
 
