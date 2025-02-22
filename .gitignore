@@ -1,3 +1,7 @@
 venv/
 model_cache/
 */__pycache__
+*.csv
+*.json
+*.xlsx
+*.txt
