@@ -1,0 +1,74 @@
+import pandas as pd
+import matplotlib.pyplot as plt
+import seaborn as sns
+
+# Load the CSV file
+file_path = "Jiaxin_prelim.csv"  # Update with your actual file path
+df = pd.read_csv(file_path)
+
+# Clean column names (remove spaces and make lowercase)
+df.columns = df.columns.str.strip().str.lower()
+
+# Check column names
+print("Columns in dataset:", df.columns)
+
+# Histogram: Distribution of intimacy scores
+plt.figure(figsize=(10, 5))
+sns.histplot(df["intimacy of prompt"], bins=30, kde=True, color='blue', label="Prompt Intimacy", alpha=0.6)
+sns.histplot(df["intimacy of response"], bins=30, kde=True, color='red', label="Response Intimacy", alpha=0.6)
+plt.xlabel("Intimacy Score")
+plt.ylabel("Frequency")
+plt.title("Distribution of Intimacy Scores for Prompts and Responses")
+plt.legend()
+plt.show()
+
+# Scatter plot: Comparing prompt vs. response intimacy
+plt.figure(figsize=(8, 6))
+sns.scatterplot(x=df["intimacy of prompt"], y=df["intimacy of response"], alpha=0.5)
+plt.xlabel("Intimacy of Prompt")
+plt.ylabel("Intimacy of Response")
+plt.title("Prompt vs. Response Intimacy")
+plt.axline((0, 0), slope=1, color="red", linestyle="--")  # Reference line y=x
+plt.show()
+
+# Box plot: Intimacy levels across categories
+plt.figure(figsize=(8, 6))
+sns.boxplot(x=df["intimacy level"], y=df["intimacy of prompt"])
+plt.xlabel("Intimacy Level")
+plt.ylabel("Intimacy of Prompt")
+plt.title("Intimacy Levels in Prompts")
+plt.xticks(rotation=45)
+plt.show()
+
+import pandas as pd
+import matplotlib.pyplot as plt
+import seaborn as sns
+
+# Load the CSV file
+file_path = "Jiaxin_prelim.csv"  # Update with your actual file path
+df = pd.read_csv(file_path)
+
+# Clean column names
+df.columns = df.columns.str.strip().str.lower()
+
+# Convert release date to datetime format
+df["release date"] = pd.to_datetime(df["release date"], errors="coerce")
+
+# Sort by release date
+df = df.sort_values("release date")
+
+# Plot intimacy scores over time
+plt.figure(figsize=(10, 5))
+sns.lineplot(x=df["release date"], y=df["intimacy of prompt"], label="Prompt Intimacy", marker="o", color="blue")
+sns.lineplot(x=df["release date"], y=df["intimacy of response"], label="Response Intimacy", marker="o", color="red")
+
+# Formatting
+plt.xlabel("Release Date")
+plt.ylabel("Intimacy Score")
+plt.title("Intimacy Scores Over Time")
+plt.xticks(rotation=45)
+plt.legend()
+plt.grid()
+
+# Show plot
+plt.show()
