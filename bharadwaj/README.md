@@ -1,5 +1,5 @@
 
-# Project Title
+# Intimacy Scoring
 
 This project calculates an intimacy score for text responses using machine learning and NLP techniques. It utilizes OpenAI's API for text embeddings, sentiment analysis via TextBlob, and hedging/slang frequency detection to generate a score representing the intimacy level of a given response.
 
