@@ -5,3 +5,4 @@ model_cache/
 *.json
 *.xlsx
 *.txt
+.env
