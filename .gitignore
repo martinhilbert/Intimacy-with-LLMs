@@ -3,3 +3,4 @@ model_cache/
 */__pycache__
 .env
 .csv
+.DS_Store
