@@ -7,7 +7,6 @@ Original file is located at
     https://colab.research.google.com/drive/1i1FuhVwJWHiPH7LhtwCg9eK_b5xhRB7p
 """
 
-pip install openai==0.28
 
 from google.colab import userdata
 openai_key = userdata.get('openai-key')
