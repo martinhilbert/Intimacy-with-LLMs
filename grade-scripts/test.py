@@ -1,0 +1,100 @@
+from agents import Agent, Runner
+from docx import Document
+import pandas as pd
+import io
+import asyncio
+from dotenv import load_dotenv
+import os
+
+load_dotenv()
+
+def load_coding_manuals():
+    coding_manuals = {}
+    for fp in os.listdir('coding-manuals'):
+        doc = Document(f'coding-manuals/{fp}')
+        content = []
+
+        # get paragarph text
+        for para in doc.paragraphs:
+            if para.text.strip():
+                content.append(para.text.strip())
+
+        # get scoring table
+        for table in doc.tables:
+            for row in table.rows:
+                cells = [cell.text.strip() for cell in row.cells if cell.text.strip()]
+                if cells:
+                    content.append(" | ".join(cells))
+
+        doc = '\n'.join(content)
+        coding_manuals[fp.split('.')[0]] = doc
+    return coding_manuals
+        
+def setup_agents(coding_manuals):
+    agents = {}
+    for variable in coding_manuals.keys():
+        agents[variable] = Agent(
+            name=f'{variable} Agent',
+            instructions=f"""
+                Imagine you are an expert in content coding through natural language processing.
+                I will give you a framework to define intimacy based on the latent variable {variable}. 
+                I will give you a coding manual that defines this variable. 
+                Using this coding manual, manually score the following prompts on their relative scores. 
+                Score each prompt with a single integer. 
+                Format your response as a plain list of rows — one per line — like this: <prompt>, <score>
+
+                Do not return explanations, markdown tables, or headings.
+                Only return one line per prompt (lines directly on top of on another), strictly following the format: "<prompt>",<score>
+                """
+            )
+    return agents
+
+def load_prompts():
+    prompts = pd.read_csv('prompts/prompts.csv')
+    prompts = prompts['Prompt'].tolist()
+    return prompts
+
+async def grade_prompts(agent, prompts, doc):
+    user_input = f"""
+        CODING MANUAL:
+        {doc}
+
+        PROMPTS:
+        {prompts}
+    """
+    result = await Runner.run(agent, user_input)
+
+    return result
+
+async def run_agents(agents, prompts, coding_manuals):
+    scores = {}
+    for key in agents.keys():
+        result = await grade_prompts(agents[key], prompts, coding_manuals[key])
+        scores[key] = result.final_output
+    
+    return scores
+
+def parse_results(scores, output_path="scores.csv"):
+    dfs = []
+
+    for variable, result_string in scores.items():
+        cleaned_string = result_string.strip().replace("  ", "")
+        
+        df = pd.read_csv(io.StringIO(cleaned_string), header=None, names=["Prompt", variable])
+        dfs.append(df)
+
+    merged_df = dfs[0]
+    for df in dfs[1:]:
+        merged_df = pd.merge(merged_df, df, on="Prompt", how="outer")
+
+    merged_df.to_csv(output_path, index=False)
+
+async def main():
+    coding_manuals = load_coding_manuals()
+    agents = setup_agents(coding_manuals)
+    prompts = load_prompts()
+    scores = await run_agents(agents, prompts, coding_manuals)
+    parse_results(scores)
+
+if __name__ == "__main__":
+    asyncio.run(main())
