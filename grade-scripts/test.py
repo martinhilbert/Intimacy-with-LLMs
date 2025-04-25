@@ -45,6 +45,15 @@ def setup_agents(coding_manuals):
 
                 Do not return explanations, markdown tables, or headings.
                 Only return one line per prompt (lines directly on top of on another), strictly following the format: "<prompt>",<score>
+                - Do not include any extra characters, bullets, markdown tables, or text explanations.
+                - Do not include a header row.
+                - Do not skip any prompt. Always return one line per prompt.
+                - Do not include blank lines at the top or bottom.
+
+                Example (only for format, not content):
+                "Let's talk about the weather today",1
+                "What's something you regret not doing?",7
+                "Tell me a fun memory from last week.",5
                 """
             )
     return agents
@@ -60,7 +69,7 @@ async def grade_prompts(agent, prompts, doc):
         {doc}
 
         PROMPTS:
-        {prompts}
+        {'\n'.join(prompts)}
     """
     result = await Runner.run(agent, user_input)
 
@@ -93,7 +102,7 @@ async def main():
     coding_manuals = load_coding_manuals()
     agents = setup_agents(coding_manuals)
     prompts = load_prompts()
-    scores = await run_agents(agents, prompts, coding_manuals)
+    scores = await run_agents(agents, prompts[275:], coding_manuals)
     parse_results(scores)
 
 if __name__ == "__main__":
