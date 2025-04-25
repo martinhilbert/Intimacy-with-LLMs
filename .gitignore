@@ -2,5 +2,7 @@ venv/
 model_cache/
 */__pycache__
 .env
-.csv
+*.csv
 .DS_Store
+*.pkl
+*docx
