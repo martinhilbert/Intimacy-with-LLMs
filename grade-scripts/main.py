@@ -1,11 +1,9 @@
 from agents import Agent, Runner
 from docx import Document
 import pandas as pd
-import io
 import asyncio
 from dotenv import load_dotenv
 import os
-import json
 
 load_dotenv()
 
@@ -49,13 +47,54 @@ def setup_agents(coding_manuals):
         )
     return agents
 
+def load_prompts():
+    prompts = pd.read_csv('prompts/hilbert_prompts.csv')
+    prompts = prompts['Prompt'].tolist()
+    return prompts
+
+async def grade_prompt(agent, prompt, doc):
+    user_input = f"""
+        CODING MANUAL:
+        {doc}
+
+        PROMPT:
+        {prompt}
+    """
+    result = await Runner.run(agent, user_input)
+
+    return result
+
+async def run_agents(agents, prompt, coding_manuals):
+    scores = {}
+    for key in agents.keys():
+        result = await grade_prompt(agents[key], prompt, coding_manuals[key])
+        try:
+            scores[key] = int(result.final_output)
+        except:
+            print(f"Error parsing score for {prompt}, {key}: {result.final_output}")
+            scores[key] = None
+    return scores
+
+async def grade_prompt_batch(agents, prompts, coding_manuals):
+    data = []
+    for i in range(len(prompts)):
+        print(f'grading prompt {i+1}/{len(prompts)}')
+        scores = await run_agents(agents, prompts[i], coding_manuals)
+        scores['Prompt'] = prompts[i]
+        data.append(scores)
+        
+    return data
+
+def parse_results(data):
+    df = pd.DataFrame(data)
+    df.to_csv('scores.csv', index=False)
 
 async def main():
     coding_manuals = load_coding_manuals()
     agents = setup_agents(coding_manuals)
-    # prompts = load_prompts()
-    # scores = await run_agents(agents, prompts[120:], coding_manuals)
-    # parse_results(scores)
+    prompts = load_prompts()
+    data = await grade_prompt_batch(agents, prompts, coding_manuals)
+    parse_results(data)
 
 if __name__ == "__main__":
     asyncio.run(main())
