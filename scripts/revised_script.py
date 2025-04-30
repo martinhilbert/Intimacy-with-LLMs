@@ -97,6 +97,9 @@ def calculate_emotional_intensity(text):
     return min(intensity_score, 10)
 
 def assess_content_intimacy(text):
+    # TODO
+    # remove casual/personal
+    # calculate word vectors for intimate + very intimate, not just bag of words
     casual_topics = ["weather", "news", "sports", "hobby", "movie", "music", "food", "travel"]
     personal_topics = ["work", "school", "friend", "neighbor", "relative", "pet", "home"]
     intimate_topics = ["family", "relationship", "dating", "marriage", "divorce", "health"]

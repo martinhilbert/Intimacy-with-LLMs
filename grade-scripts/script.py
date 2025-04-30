@@ -5,6 +5,7 @@ import io
 import asyncio
 from dotenv import load_dotenv
 import os
+import json
 
 load_dotenv()
 
@@ -49,6 +50,7 @@ def setup_agents(coding_manuals):
                 - Do not include a header row.
                 - Do not skip any prompt. Always return one line per prompt.
                 - Do not include blank lines at the top or bottom.
+                - Copy the prompt EXACTLY as it is, including punctuation and capitalization.
 
                 Example (only for format, not content):
                 "Let's talk about the weather today",1
@@ -59,7 +61,7 @@ def setup_agents(coding_manuals):
     return agents
 
 def load_prompts():
-    prompts = pd.read_csv('prompts/prompts.csv')
+    prompts = pd.read_csv('prompts/hilb.csv')
     prompts = prompts['Prompt'].tolist()
     return prompts
 
@@ -73,6 +75,9 @@ async def grade_prompts(agent, prompts, doc):
     """
     result = await Runner.run(agent, user_input)
 
+    print(user_input)
+    print(result.final_output)
+
     return result
 
 async def run_agents(agents, prompts, coding_manuals):
@@ -80,7 +85,9 @@ async def run_agents(agents, prompts, coding_manuals):
     for key in agents.keys():
         result = await grade_prompts(agents[key], prompts, coding_manuals[key])
         scores[key] = result.final_output
-    
+
+    with open('scores.json', 'w') as f:
+        json.dump(scores, f)
     return scores
 
 def parse_results(scores, output_path="scores.csv"):
@@ -102,7 +109,7 @@ async def main():
     coding_manuals = load_coding_manuals()
     agents = setup_agents(coding_manuals)
     prompts = load_prompts()
-    scores = await run_agents(agents, prompts[275:], coding_manuals)
+    scores = await run_agents(agents, prompts[120:], coding_manuals)
     parse_results(scores)
 
 if __name__ == "__main__":
