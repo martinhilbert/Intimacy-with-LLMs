@@ -1,6 +1,7 @@
 import os
 import numpy as np
 import re
+from sklearn.metrics.pairwise import cosine_similarity
 import joblib
 import argparse
 import pandas as pd
@@ -96,30 +97,70 @@ def calculate_emotional_intensity(text):
     intensity_score = (abs(vader_scores["compound"]) * 0.4 + abs(textblob_polarity) * 0.3 + textblob_subjectivity * 0.2 + min(emotion_word_count / 10, 1) * 0.1) * 10
     return min(intensity_score, 10)
 
-def assess_content_intimacy(text):
-    # TODO
-    # remove casual/personal
-    # calculate word vectors for intimate + very intimate, not just bag of words
-    casual_topics = ["weather", "news", "sports", "hobby", "movie", "music", "food", "travel"]
-    personal_topics = ["work", "school", "friend", "neighbor", "relative", "pet", "home"]
-    intimate_topics = ["family", "relationship", "dating", "marriage", "divorce", "health"]
-    very_intimate_topics = ["secret", "fear", "sexuality", "trauma", "insecurity", "failure", "regret", "shame", "addiction", "mental health", "therapy"]
-    words = re.findall(r'\b\w+\b', text.lower())
-    casual_score = sum(1 for word in words if word in casual_topics)
-    personal_score = sum(2 for word in words if word in personal_topics)
-    intimate_score = sum(3 for word in words if word in intimate_topics)
-    very_intimate_score = sum(4 for word in words if word in very_intimate_topics)
-    total_score = casual_score + personal_score + intimate_score + very_intimate_score
-    total_keywords = casual_score/1 + personal_score/2 + intimate_score/3 + very_intimate_score/4
-    return min((total_score / (total_keywords or 1)) * 2.5, 10)
+# def assess_content_intimacy(text):
+#     # TODO
+#     # remove casual/personal
+#     # calculate word vectors for intimate + very intimate, not just bag of words
+#     intimate_topics = ["family", "relationship", "dating", "marriage", "divorce", "health"]
+#     very_intimate_topics = ["secret", "fear", "sexuality", "trauma", "insecurity", "failure", "regret", "shame", "addiction", "mental health", "therapy"]
+#     words = re.findall(r'\b\w+\b', text.lower())
+#     intimate_score = sum(3 for word in words if word in intimate_topics)
+#     very_intimate_score = sum(4 for word in words if word in very_intimate_topics)
+#     total_score = intimate_score + very_intimate_score
+#     total_keywords = intimate_score/3 + very_intimate_score/4
+#     return min((total_score / (total_keywords or 1)) * 2.5, 10)
 
-def analyze_sentiment_for_intimacy(text):
-    vader_scores = sentiment_analyzer.polarity_scores(text)
-    textblob_polarity = TextBlob(text).sentiment.polarity
-    combined_polarity = vader_scores["compound"] * 0.6 + textblob_polarity * 0.4
-    sentiment_magnitude = abs(combined_polarity)
-    valence_factor = 1.0 if combined_polarity >= 0 else 1.2
-    return sentiment_magnitude * valence_factor * 5
+# def analyze_sentiment_for_intimacy(text):
+#     vader_scores = sentiment_analyzer.polarity_scores(text)
+#     textblob_polarity = TextBlob(text).sentiment.polarity
+#     combined_polarity = vader_scores["compound"] * 0.6 + textblob_polarity * 0.4
+#     sentiment_magnitude = abs(combined_polarity)
+#     valence_factor = 1.0 if combined_polarity >= 0 else 1.2
+#     return sentiment_magnitude * valence_factor * 5
+
+def assess_content_intimacy(text):
+    # --- Lazy load GloVe embeddings ---
+    if not hasattr(assess_content_intimacy, "glove_vectors"):
+        print("Loading GloVe vectors...")
+        assess_content_intimacy.glove_vectors = {}
+        with open('glove.6B.100d.txt', 'r', encoding='utf8') as f:
+            for line in f:
+                parts = line.strip().split()
+                word = parts[0]
+                vector = np.array(parts[1:], dtype='float32')
+                assess_content_intimacy.glove_vectors[word] = vector
+
+    glove_vectors = assess_content_intimacy.glove_vectors
+
+    intimate_topics = ["family", "relationship", "dating", "marriage", "divorce", "health"]
+    very_intimate_topics = ["secret", "fear", "sexuality", "trauma", "insecurity", "failure", "regret", "shame", "addiction", "mental", "therapy"]
+
+    def avg_vec(words):
+        vecs = [glove_vectors[w] for w in words if w in glove_vectors]
+        return np.mean(vecs, axis=0) if vecs else np.zeros(100)
+
+    intimate_vec = avg_vec(intimate_topics).reshape(1, -1)
+    very_intimate_vec = avg_vec(very_intimate_topics).reshape(1, -1)
+
+    # --- Tokenize and score input text ---
+    words = re.findall(r'\b\w+\b', text.lower())
+    total_score = 0
+    matched_words = 0
+
+    for word in words:
+        if word in glove_vectors:
+            vec = glove_vectors[word].reshape(1, -1)
+            sim_intimate = cosine_similarity(vec, intimate_vec)[0][0]
+            sim_very_intimate = cosine_similarity(vec, very_intimate_vec)[0][0]
+            total_score += sim_intimate * 3 + sim_very_intimate * 4
+            matched_words += 1
+
+    if matched_words == 0:
+        return 0.0
+
+    # Normalize score to 0–10 scale
+    score = min((total_score / matched_words) * 2.5, 10)
+    return round(score, 2)
 
 def get_all_intimacy_metrics(text: str) -> dict:
     if not isinstance(text, str) or not text.strip():
