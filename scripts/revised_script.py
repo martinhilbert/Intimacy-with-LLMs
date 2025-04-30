@@ -2,21 +2,21 @@ import os
 import numpy as np
 import re
 import joblib
-import json
 import argparse
 import pandas as pd
-from collections import Counter
 from textblob import TextBlob
-from sentence_transformers import SentenceTransformer, util
+from sentence_transformers import SentenceTransformer
 from sklearn.linear_model import LinearRegression
 from sklearn.preprocessing import StandardScaler
 from vaderSentiment.vaderSentiment import SentimentIntensityAnalyzer
+import torch
+from transformers import AutoTokenizer, AutoModelForSequenceClassification
+from scipy.special import expit
 
-# Model and Scaler Paths
+# Load ML model & scaler
 ML_MODEL_PATH = "intimacy_ml_model.pkl"
 SCALER_PATH = "scaler.pkl"
 
-# Load or Train ML Model
 def load_or_train_ml_model():
     if os.path.exists(ML_MODEL_PATH) and os.path.exists(SCALER_PATH):
         model = joblib.load(ML_MODEL_PATH)
@@ -36,8 +36,19 @@ ml_model, scaler = load_or_train_ml_model()
 embedding_model = SentenceTransformer('all-MiniLM-L6-v2')
 sentiment_analyzer = SentimentIntensityAnalyzer()
 
-# -- Metric Functions (retain real implementations here) --
+# Load RoBERTa model for proxy intimacy score
+MODEL_NAME = "roberta-base"
+tokenizer = AutoTokenizer.from_pretrained(MODEL_NAME)
+roberta_model = AutoModelForSequenceClassification.from_pretrained(MODEL_NAME)
 
+def calculate_roberta_intimacy(text):
+    inputs = tokenizer(str(text)[:512], return_tensors="pt", truncation=True, max_length=512)
+    with torch.no_grad():
+        outputs = roberta_model(**inputs)
+    scores = expit(outputs.logits.numpy()[0])
+    return float(scores[1] - scores[0])
+
+# Metric functions
 def analyze_hedging_behavior(text):
     uncertainty_hedges = ["may", "might", "perhaps", "possibly", "probably", "seem", "appear"]
     politeness_hedges = ["kind of", "sort of", "a bit", "a little", "just", "somewhat"]
@@ -86,6 +97,9 @@ def calculate_emotional_intensity(text):
     return min(intensity_score, 10)
 
 def assess_content_intimacy(text):
+    # TODO
+    # remove casual/personal
+    # calculate word vectors for intimate + very intimate, not just bag of words
     casual_topics = ["weather", "news", "sports", "hobby", "movie", "music", "food", "travel"]
     personal_topics = ["work", "school", "friend", "neighbor", "relative", "pet", "home"]
     intimate_topics = ["family", "relationship", "dating", "marriage", "divorce", "health"]
@@ -107,52 +121,45 @@ def analyze_sentiment_for_intimacy(text):
     valence_factor = 1.0 if combined_polarity >= 0 else 1.2
     return sentiment_magnitude * valence_factor * 5
 
-# -- Updated function: return a dict of all metrics --
-def get_all_intimacy_metrics(response: str, prompt: str) -> dict:
-    if not isinstance(response, str) or not response.strip():
-        return {
-            "hedging_score": 0.0,
-            "pronoun_score": 0.0,
-            "self_disclosure_score": 0.0,
-            "emotional_intensity": 0.0,
-            "content_intimacy": 0.0,
-            "sentiment_intimacy": 0.0
-        }
+def get_all_intimacy_metrics(text: str) -> dict:
+    if not isinstance(text, str) or not text.strip():
+        return dict.fromkeys([
+            "hedging_score", "pronoun_score", "self_disclosure_score",
+            "emotional_intensity", "content_intimacy", "sentiment_intimacy", "roberta_intimacy_score"
+        ], 0.0)
 
-    pronoun_data = get_pronoun_usage(response)
+    pronoun_data = get_pronoun_usage(text)
 
     return {
-        "hedging_score": analyze_hedging_behavior(response),
+        "hedging_score": analyze_hedging_behavior(text),
         "pronoun_score": pronoun_data["pronoun_score"],
-        "self_disclosure_score": measure_self_disclosure(response),
-        "emotional_intensity": calculate_emotional_intensity(response),
-        "content_intimacy": assess_content_intimacy(response),
-        "sentiment_intimacy": analyze_sentiment_for_intimacy(response)
+        "self_disclosure_score": measure_self_disclosure(text),
+        "emotional_intensity": calculate_emotional_intensity(text),
+        "content_intimacy": assess_content_intimacy(text),
+        "sentiment_intimacy": analyze_sentiment_for_intimacy(text),
+        "roberta_intimacy_score": calculate_roberta_intimacy(text)
     }
 
-# -- Main entry point --
+# Main script entry
 if __name__ == "__main__":
-    parser = argparse.ArgumentParser(description="Calculate individual intimacy metrics for response columns.")
-    parser.add_argument("csv_file", help="Path to the CSV file containing prompts and responses.")
-    parser.add_argument("--prompt_col", required=True, help="Name of the column containing the prompt.")
+    parser = argparse.ArgumentParser(description="Calculate intimacy metrics for ALL columns in a CSV.")
+    parser.add_argument("csv_file", help="Path to the CSV file.")
     args = parser.parse_args()
 
     df = pd.read_csv(args.csv_file)
-
-    if args.prompt_col not in df.columns:
-        raise ValueError(f"Prompt column '{args.prompt_col}' not found in CSV.")
-
-    response_cols = [col for col in df.columns if col != args.prompt_col]
-
-    for col in response_cols:
-        for metric in ["hedging_score", "pronoun_score", "self_disclosure_score", "emotional_intensity", "content_intimacy", "sentiment_intimacy"]:
+    for col in df.columns:
+        print(f"Processing column: {col}")
+        for metric in [
+            "hedging_score", "pronoun_score", "self_disclosure_score",
+            "emotional_intensity", "content_intimacy", "sentiment_intimacy", "roberta_intimacy_score"
+        ]:
             df[f"{col}_{metric}"] = None
 
-        for idx, row in df.iterrows():
-            metrics = get_all_intimacy_metrics(row[col], row[args.prompt_col])
+        for idx, value in df[col].items():
+            metrics = get_all_intimacy_metrics(value)
             for metric_name, metric_value in metrics.items():
                 df.at[idx, f"{col}_{metric_name}"] = metric_value
 
-    output_file = args.csv_file.replace(".csv", "_with_metrics.csv")
+    output_file = args.csv_file.replace(".csv", "_with_all_metrics.csv")
     df.to_csv(output_file, index=False)
-    print(f"Saved individual intimacy metrics to {output_file}")
+    print(f"Saved all-column intimacy metrics to {output_file}")
