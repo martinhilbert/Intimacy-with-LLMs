@@ -3,11 +3,14 @@ from docx import Document
 import pandas as pd
 import io
 import asyncio
+from google import genai
+from dotenv import load_dotenv
+import os
+from google.genai import types
 
-GEMINI_API_KEY = '8457......' #insert actual gemini key here
+load_dotenv()
 
-import google.generativeai as genai
-genai.configure(api_key=GEMINI_API_KEY)
+client = genai.Client(api_key=os.getenv("GEMINI_API_KEY"))
 
 def load_coding_manuals():
     coding_manuals = {}
@@ -31,13 +34,10 @@ def load_coding_manuals():
         coding_manuals[fp.rsplit('.', 1)[0]] = '\n'.join(content)
     return coding_manuals
 
-
 def setup_agents(coding_manuals):
     agents = {}
     for variable, manual_text in coding_manuals.items():
-        agents[variable] = Agent(
-            name=f"{variable} Agent",
-            instructions=f"""
+        system_instructions = f"""
             Imagine you are an expert in content coding through natural language processing.
             I will give you a framework to define intimacy based on the latent variable {variable}. 
             I will give you a coding manual that defines this variable. 
@@ -57,25 +57,32 @@ def setup_agents(coding_manuals):
             "Let's talk about the weather today",1
             "What's something you regret not doing?",7
             "Tell me a fun memory from last week.",5
-            """
-        )
+        """
+        agents[variable] = client.chats.create(model="gemini-2.0-flash",
+                                               config=types.GenerateContentConfig(
+                                                   system_instruction=system_instructions
+                                                                                  ))
     return agents
 
 
+
 def load_prompts():
-    df = pd.read_csv('prompts/new_prompts.csv')
-    return df['Prompt'].dropna().tolist()
+    prompts = pd.read_csv('prompts/new_prompts.csv')
+    prompts = prompts['Prompt'].tolist()
+    return prompts
 
-async def grade_prompts(agent, prompts, manual_text):
+
+async def grade_prompts(agent, prompts, doc):
     user_input = f"""
-CODING MANUAL:
-{manual_text}
+        CODING MANUAL:
+        {doc}
 
-PROMPTS:
-"""
-    user_input += "\n" + "\n".join(prompts)
+        PROMPTS:
+        {'\n'.join(prompts)}
+    """
     result = await Runner.run(agent, user_input)
-    return result.final_output
+
+    return result
 
 async def run_agents(agents, prompts, coding_manuals):
     scores = {}

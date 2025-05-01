@@ -1,0 +1,13 @@
+{
+  "type": "service_account",
+  "project_id": "intimacy-with-llms",
+  "private_key_id": "84570389fc03a00e3a6f839f26b2fe6d3b620a2a",
+  "private_key": "-----BEGIN PRIVATE KEY-----\nMIIEvgIBADANBgkqhkiG9w0BAQEFAASCBKgwggSkAgEAAoIBAQDUaZ5VE3VEBLXR\nBYrkA/2Fi/84GO+gg9eshu5neHmgfPHF1h+3x49rbCiU3KVGMDaBvYdRU5bM1fsu\n0ak+j7MRjrCmraqSlMMI0P5bjCrNS5AdVE5gZfwgdAg9Kv3W/1EcMxvrsV8Jjp87\n7E3jXuinowZgoFbdgWU+r63S0yz5hyZGpTzV+vuXLqPGOqKRReORC08FWdjMG52K\nrzcW5wJxDAqbTfrGAXUCQqchtCD9LQAxhDYp85s3Ih9b3MaYnMLiOVTFvpUKrktX\nM9e0Pg+YT3fMeuecB2oaWqvb32n4KaBTmS2J91YxjfbbJwiGS/iUC33CwySeofiV\n95abnlEXAgMBAAECggEABAuUFg2xT+xncNKFf+zD7fOp41RPCyqhN5CerX5hxP8s\nJ/bfrF0GEhpbHLHZCe2oIOKbPZ7CAloLsKtFT4/M1FRFCl+U6u0fWIvv+o4mtuzH\nku9q/X+W6u1N+anXoyBCPkjw5EiAxVdS5ZrAXvvZojupRu5p/Em9dysN74DRdfNz\nWyu/6FL2il7CFhHCOtjac8WNH8AcoICDnd43uCZmJ2mdVxx8j0+7nKLFfzVv6KzL\nzj6buILg0zczjUMKLGEX/Jmb2elJb3dD9m9RhgZjrHuHmCVOfAkzHgPZPaK+9PgH\n6yBg7WVWjN/odfZl9DHEnyNCCkkcWHP3+tXXTuSpwQKBgQD4VdNmv6Cobt+CP9Mh\niaNpa/TohFIVnX2N8MT6G9MEnrNSP18o1A4Z2tLp0vFYRYAPG2pzIWKAnXxGq5Mq\nvg1IXBCQwI6IGrqfUCUnIELVl3gtuHz8fQCgX5whHF03ZvsBUAgSstL//XhmNlHp\nC9GcQkBPQY+MQcgVF3gkAXpCQQKBgQDa9/TVMLH58pHx3zVf9vEofBhez94w339U\n1IIlhcqaCEwizos5R+TZkiOYZD/mC8U131p7UofDjVCw0or9v+xW9X6tL+zYqfzv\n62RFW3MtG4Z65lV0NY0QU2+/QolmAZC6jHWBm0wjs8udbap007J0lUJV6xHeUDFc\nsaC/t5SNVwKBgQCqbbRsspyem6DW8diDDsPQSN/GZ3EyFmihbhixEUFrzUKB8q3r\nBkU7JztSb4tkqiXtuEIBC2tfmzU8Buo0DkRtYYmY3h2zeKyVQ1qMFI7pqU84CYH1\nghBY/+TVsHKk4A7pYrR3qLQ4LQthEmx6hLrxA2LBQdwzRL39A6NXCpCOQQKBgQCf\nohkpuyBlGgRwEsv0tDDH1QBnTp+rfaR0kaB3/nvfo6Dt1yoEjnc2bqXomV1ENtyF\nE9oBAf/b/pAO+M8/gsWn971sQP4oTnUJ68/kCHGFNwXpXzZ5S/kVJ97VzooghY+f\nkHqyDCeL962/jY2xMgxtlcsQnBkgu9Hgw9ZvLkTsbQKBgHw0IJA1YTAvjS9ppVtg\n91TDF58h0vHYtAxDbcEAorxVFrJi2Fb6gFzZhX6/CuwQ82nDipD85O3e2BudngDk\njzYagje41gnhuMJ5S+WcWyj6DLQ8jexsP+s2WuESZSC4f+lGP9YhjqkBQ8bec0VA\nTdZoxFtmanb3D9QKA8LCZ86/\n-----END PRIVATE KEY-----\n",
+  "client_email": "intimacy@intimacy-with-llms.iam.gserviceaccount.com",
+  "client_id": "102846053056112661582",
+  "auth_uri": "https://accounts.google.com/o/oauth2/auth",
+  "token_uri": "https://oauth2.googleapis.com/token",
+  "auth_provider_x509_cert_url": "https://www.googleapis.com/oauth2/v1/certs",
+  "client_x509_cert_url": "https://www.googleapis.com/robot/v1/metadata/x509/intimacy%40intimacy-with-llms.iam.gserviceaccount.com",
+  "universe_domain": "googleapis.com"
+}

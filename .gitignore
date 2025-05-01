@@ -5,3 +5,4 @@ model_cache/
 *.csv
 .DS_Store
 *.pkl
+scripts/glove.6B/

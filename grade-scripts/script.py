@@ -109,7 +109,7 @@ async def main():
     coding_manuals = load_coding_manuals()
     agents = setup_agents(coding_manuals)
     prompts = load_prompts()
-    scores = await run_agents(agents, prompts[120:], coding_manuals)
+    scores = await run_agents(agents, prompts, coding_manuals)
     parse_results(scores)
 
 if __name__ == "__main__":
