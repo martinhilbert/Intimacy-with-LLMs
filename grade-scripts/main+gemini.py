@@ -4,7 +4,7 @@ import pandas as pd
 import io
 import asyncio
 
-GEMINI_API_KEY = '84570389fc03a00e3a6f839f26b2fe6d3b620a2a'
+GEMINI_API_KEY = '8457......' #insert actual gemini key here
 
 import google.generativeai as genai
 genai.configure(api_key=GEMINI_API_KEY)
