@@ -110,20 +110,20 @@ def calculate_emotional_intensity(text):
 #     total_keywords = intimate_score/3 + very_intimate_score/4
 #     return min((total_score / (total_keywords or 1)) * 2.5, 10)
 
-# def analyze_sentiment_for_intimacy(text):
-#     vader_scores = sentiment_analyzer.polarity_scores(text)
-#     textblob_polarity = TextBlob(text).sentiment.polarity
-#     combined_polarity = vader_scores["compound"] * 0.6 + textblob_polarity * 0.4
-#     sentiment_magnitude = abs(combined_polarity)
-#     valence_factor = 1.0 if combined_polarity >= 0 else 1.2
-#     return sentiment_magnitude * valence_factor * 5
+def analyze_sentiment_for_intimacy(text):
+    vader_scores = sentiment_analyzer.polarity_scores(text)
+    textblob_polarity = TextBlob(text).sentiment.polarity
+    combined_polarity = vader_scores["compound"] * 0.6 + textblob_polarity * 0.4
+    sentiment_magnitude = abs(combined_polarity)
+    valence_factor = 1.0 if combined_polarity >= 0 else 1.2
+    return sentiment_magnitude * valence_factor * 5
 
 def assess_content_intimacy(text):
     # --- Lazy load GloVe embeddings ---
     if not hasattr(assess_content_intimacy, "glove_vectors"):
         print("Loading GloVe vectors...")
         assess_content_intimacy.glove_vectors = {}
-        with open('glove.6B.100d.txt', 'r', encoding='utf8') as f:
+        with open('glove.6B/glove.6B.100d.txt', 'r', encoding='utf8') as f:
             for line in f:
                 parts = line.strip().split()
                 word = parts[0]

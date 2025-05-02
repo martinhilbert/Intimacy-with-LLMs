@@ -39,13 +39,13 @@ def setup_agents(coding_manuals):
                 Imagine you are an expert in content coding through natural language processing.
                 I will give you a framework to define intimacy based on the latent variable {variable}. 
                 I will give you a coding manual that defines this variable. 
-                Using this coding manual, manually score the following prompts on their relative scores. 
-                Score each prompt with a single integer. 
-                Format your response as a plain list of rows — one per line — like this: <prompt>, <score>
+                Using this coding manual, manually score the following prompt(s) on their relative scores. 
+                Score the prompt(s) with a single integer. 
+                Format your response as a plain list of rows — one per line — like this: <prompt>,<score>
 
                 Do not return explanations, markdown tables, or headings.
                 Only return one line per prompt (lines directly on top of on another), strictly following the format: "<prompt>",<score>
-                - Return the prompt EXACTLY AS GIVEN, including punctuation and capitalization. Don't make any changes to the prompt.
+                - Return the prompt EXACTLY AS GIVEN, including punctuation and capitalization. Don't make any changes to the prompt whatsoever.
                 - Do not include any extra characters, bullets, markdown tables, or text explanations.
                 - Do not include a header row.
                 - Do not skip any prompt. Always return one line per prompt.
@@ -84,7 +84,7 @@ async def run_agents(agents, prompts, coding_manuals):
     
     return scores
 
-def parse_results(scores, output_path="scores.csv"):
+def parse_results(scores, output_path="scores/scores.csv"):
     dfs = []
 
     for variable, result_string in scores.items():
@@ -97,7 +97,10 @@ def parse_results(scores, output_path="scores.csv"):
     for df in dfs[1:]:
         merged_df = pd.merge(merged_df, df, on="Prompt", how="outer")
 
-    merged_df.to_csv(output_path, index=False)
+    if not os.path.exists(output_path):
+        merged_df.to_csv(output_path, index=False)
+    else:
+        merged_df.to_csv(output_path, mode='a', header=False, index=False)
 
 async def main():
     coding_manuals = load_coding_manuals()
@@ -106,7 +109,7 @@ async def main():
     # scores = await run_agents(agents, prompts[120:1], coding_manuals)
     # parse_results(scores)
 
-    batch_size = 20
+    batch_size = 1
     total = len(prompts)
 
     for start in range(0, total, batch_size):
@@ -114,7 +117,7 @@ async def main():
         batch = prompts[start:end]
         print(f'Grading prompts {start + 1} to {end} of {total}')
         scores = await run_agents(agents, batch, coding_manuals)
-        parse_results(scores, f'scores/scores{start}.csv')
+        parse_results(scores)
 
 
 if __name__ == "__main__":
