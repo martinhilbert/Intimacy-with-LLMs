@@ -6,3 +6,5 @@ model_cache/
 .DS_Store
 *.pkl
 scripts/glove.6B/
+
+*.json*
