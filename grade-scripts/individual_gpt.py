@@ -9,7 +9,7 @@ import pdfplumber
 load_dotenv()
 
 PROMPT_FP = 'prompts/finetuning-2.csv'
-OUTPUT_FP = 'scores/scores.csv'
+OUTPUT_FP = 'scores/scores_gpt.csv'
 CODING_MANUALS_FP = 'coding-manuals'
 
 def load_coding_manuals():
@@ -118,7 +118,7 @@ async def grade_prompt_batch(agents, prompts, coding_manuals):
 
 def parse_results(data):
     df = pd.DataFrame(data)
-    df.to_csv('scores.csv', index=False)
+    df.to_csv('scores_gpt.csv', index=False)
 
 async def main():
     coding_manuals = load_coding_manuals()
