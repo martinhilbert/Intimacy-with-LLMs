@@ -46,7 +46,7 @@ def load_coding_manuals():
                 for page in pdf:
                     text += page.get_text()
             coding_manuals[fp.split('.')[0]] = text.strip()
-        return coding_manuals
+    return coding_manuals
 
 def run_agent(prompt, variable, coding_manual):
     system_instr = f"""
@@ -116,8 +116,13 @@ async def grade_prompt_batch(prompts, coding_manuals):
 
 async def main():
     coding_manuals = load_coding_manuals()
-    prompts = load_prompts()
-    await grade_prompt_batch(prompts, coding_manuals)
+    print(coding_manuals.keys())
+    for manual in coding_manuals.keys():
+        # write manual to txt file
+        with open(f'{manual}.txt', 'w') as f:
+            f.write(coding_manuals[manual])
+    # prompts = load_prompts()
+    # await grade_prompt_batch(prompts, coding_manuals)
 
 if __name__ == "__main__":
     asyncio.run(main())

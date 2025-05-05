@@ -5,6 +5,7 @@ import asyncio
 from dotenv import load_dotenv
 import os
 import fitz
+import pdfplumber
 
 load_dotenv()
 
@@ -12,37 +13,50 @@ PROMPT_FP = 'prompts/5-1prompts.csv'
 OUTPUT_FP = 'scores/scores.csv'
 CODING_MANUALS_FP = 'coding-manuals'
 
+import pdfplumber
+
 def load_coding_manuals():
     coding_manuals = {}
     for fp in os.listdir(CODING_MANUALS_FP):
-        full_path = os.path.join(CODING_MANUALS_FP, fp)
-
         if fp.endswith('.docx'):
+            from docx import Document
             doc = Document(f'{CODING_MANUALS_FP}/{fp}')
             content = []
 
-            # get paragarph text
             for para in doc.paragraphs:
                 if para.text.strip():
                     content.append(para.text.strip())
 
-            # get scoring table
             for table in doc.tables:
                 for row in table.rows:
-                    cells = [cell.text.strip() for cell in row.cells if cell.text.strip()]
-                    if cells:
+                    cells = [cell.text.strip() for cell in row.cells]
+                    if any(cells):
                         content.append(" | ".join(cells))
 
-            doc = '\n'.join(content)
-            coding_manuals[fp.split('.')[0]] = doc
-        elif fp.endswith('.pdf'):
-            with fitz.open(full_path) as pdf:
-                text = ''
-                for page in pdf:
-                    text += page.get_text()
-            coding_manuals[fp.split('.')[0]] = text.strip()
-        return coding_manuals
+            doc_text = '\n'.join(content)
+            coding_manuals[fp.split('.')[0]] = doc_text
 
+        elif fp.endswith('.pdf'):
+            content = []
+            with pdfplumber.open(f'coding-manuals/{fp}') as pdf:
+                for page in pdf.pages:
+                    # Extract text
+                    text = page.extract_text()
+                    if text:
+                        content.append(text)
+
+                    # Extract tables
+                    tables = page.extract_tables()
+                    for table in tables:
+                        for row in table:
+                            if any(cell and cell.strip() for cell in row):
+                                content.append(" | ".join(cell.strip() if cell else '' for cell in row))
+
+            doc_text = '\n'.join(content)
+            coding_manuals[fp.split('.')[0]] = doc_text
+
+    return coding_manuals
+     
 def setup_agents(coding_manuals):
     agents = {}
     for variable in coding_manuals.keys():
@@ -111,10 +125,13 @@ def parse_results(data):
 
 async def main():
     coding_manuals = load_coding_manuals()
-    print(coding_manuals['Empathy and Understanding'])
-    agents = setup_agents(coding_manuals)
-    prompts = load_prompts()
-    await grade_prompt_batch(agents, prompts, coding_manuals)
+    # write all coding manuals to indiviudal text files
+    for key, value in coding_manuals.items():
+        with open(f'coding-manuals/{key}.txt', 'w') as f:
+            f.write(value)
+    # agents = setup_agents(coding_manuals)
+    # prompts = load_prompts()
+    # await grade_prompt_batch(agents, prompts, coding_manuals)
     # parse_results(data)
 
 if __name__ == "__main__":
