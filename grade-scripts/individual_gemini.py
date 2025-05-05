@@ -6,36 +6,47 @@ from google import genai
 from dotenv import load_dotenv
 from google.genai import types
 import os
+import fitz
 
 load_dotenv()
 
 PROMPT_FP = 'prompts/5-1prompts.csv'
 OUTPUT_FP = 'scores/scores_gemini.csv'
 MODEL_ID = 'gemini-2.5-pro-exp-03-25'
+CODING_MANUALS_FP = 'coding-manuals'
 
 client = genai.Client(api_key=os.getenv("GEMINI_API_KEY"))
 
 def load_coding_manuals():
     coding_manuals = {}
-    for fp in os.listdir('coding-manuals'):
-        doc = Document(f'coding-manuals/{fp}')
-        content = []
+    for fp in os.listdir(CODING_MANUALS_FP):
+        full_path = os.path.join(CODING_MANUALS_FP, fp)
 
-        # get paragarph text
-        for para in doc.paragraphs:
-            if para.text.strip():
-                content.append(para.text.strip())
+        if fp.endswith('.docx'):
+            doc = Document(f'{CODING_MANUALS_FP}/{fp}')
+            content = []
 
-        # get scoring table
-        for table in doc.tables:
-            for row in table.rows:
-                cells = [cell.text.strip() for cell in row.cells if cell.text.strip()]
-                if cells:
-                    content.append(" | ".join(cells))
+            # get paragarph text
+            for para in doc.paragraphs:
+                if para.text.strip():
+                    content.append(para.text.strip())
 
-        doc = '\n'.join(content)
-        coding_manuals[fp.split('.')[0]] = doc
-    return coding_manuals
+            # get scoring table
+            for table in doc.tables:
+                for row in table.rows:
+                    cells = [cell.text.strip() for cell in row.cells if cell.text.strip()]
+                    if cells:
+                        content.append(" | ".join(cells))
+
+            doc = '\n'.join(content)
+            coding_manuals[fp.split('.')[0]] = doc
+        elif fp.endswith('.pdf'):
+            with fitz.open(full_path) as pdf:
+                text = ''
+                for page in pdf:
+                    text += page.get_text()
+            coding_manuals[fp.split('.')[0]] = text.strip()
+        return coding_manuals
 
 def run_agent(prompt, variable, coding_manual):
     system_instr = f"""

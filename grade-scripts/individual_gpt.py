@@ -4,33 +4,44 @@ import pandas as pd
 import asyncio
 from dotenv import load_dotenv
 import os
+import fitz
 
 load_dotenv()
 
 PROMPT_FP = 'prompts/5-1prompts.csv'
 OUTPUT_FP = 'scores/scores.csv'
+CODING_MANUALS_FP = 'coding-manuals'
 
 def load_coding_manuals():
     coding_manuals = {}
-    for fp in os.listdir('coding-manuals'):
-        doc = Document(f'coding-manuals/{fp}')
-        content = []
+    for fp in os.listdir(CODING_MANUALS_FP):
+        full_path = os.path.join(CODING_MANUALS_FP, fp)
 
-        # get paragarph text
-        for para in doc.paragraphs:
-            if para.text.strip():
-                content.append(para.text.strip())
+        if fp.endswith('.docx'):
+            doc = Document(f'{CODING_MANUALS_FP}/{fp}')
+            content = []
 
-        # get scoring table
-        for table in doc.tables:
-            for row in table.rows:
-                cells = [cell.text.strip() for cell in row.cells if cell.text.strip()]
-                if cells:
-                    content.append(" | ".join(cells))
+            # get paragarph text
+            for para in doc.paragraphs:
+                if para.text.strip():
+                    content.append(para.text.strip())
 
-        doc = '\n'.join(content)
-        coding_manuals[fp.split('.')[0]] = doc
-    return coding_manuals
+            # get scoring table
+            for table in doc.tables:
+                for row in table.rows:
+                    cells = [cell.text.strip() for cell in row.cells if cell.text.strip()]
+                    if cells:
+                        content.append(" | ".join(cells))
+
+            doc = '\n'.join(content)
+            coding_manuals[fp.split('.')[0]] = doc
+        elif fp.endswith('.pdf'):
+            with fitz.open(full_path) as pdf:
+                text = ''
+                for page in pdf:
+                    text += page.get_text()
+            coding_manuals[fp.split('.')[0]] = text.strip()
+        return coding_manuals
 
 def setup_agents(coding_manuals):
     agents = {}
@@ -100,6 +111,7 @@ def parse_results(data):
 
 async def main():
     coding_manuals = load_coding_manuals()
+    print(coding_manuals['Empathy and Understanding'])
     agents = setup_agents(coding_manuals)
     prompts = load_prompts()
     await grade_prompt_batch(agents, prompts, coding_manuals)
