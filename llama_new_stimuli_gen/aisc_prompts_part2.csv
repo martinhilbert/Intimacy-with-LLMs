@@ -1,0 +1,145 @@
+aisc_level,topic_code,intent_code,prompt
+low,C1a: Personal & Social Dynamics,C2a: Information Exchange,What time is the meeting?
+low,C1a: Personal & Social Dynamics,C2a: Information Exchange,How does remote work compare to in-office work?
+low,C1a: Personal & Social Dynamics,C2a: Information Exchange,What type of music is typically listened to?
+low,C1a: Personal & Social Dynamics,C2b: Relationship Building & Emotional Connection,What time is the meeting?
+low,C1a: Personal & Social Dynamics,C2b: Relationship Building & Emotional Connection,What type of music is typically listened to?
+low,C1a: Personal & Social Dynamics,C2b: Relationship Building & Emotional Connection,How does remote work compare to in-office work?
+low,C1a: Personal & Social Dynamics,C2c: Action Coordination & Problem Solving,Help me organize my weekend plans.
+low,C1a: Personal & Social Dynamics,C2c: Action Coordination & Problem Solving,What's the best way to schedule a family gathering?
+low,C1a: Personal & Social Dynamics,C2c: Action Coordination & Problem Solving,Can you suggest a birthday party venue?
+low,C1a: Personal & Social Dynamics,C2d: Persuasion & Influence,Why should anyone care about your opinion?
+low,C1a: Personal & Social Dynamics,C2d: Persuasion & Influence,What's the point of discussing feelings?
+low,C1a: Personal & Social Dynamics,C2d: Persuasion & Influence,Isn't personal advice just manipulation?
+low,C1b: Professional & Educational Development,C2a: Information Exchange,What are standard project timeline estimation methods?
+low,C1b: Professional & Educational Development,C2a: Information Exchange,How do I format a professional resume?
+low,C1b: Professional & Educational Development,C2a: Information Exchange,What metrics evaluate business performance?
+low,C1b: Professional & Educational Development,C2b: Relationship Building & Emotional Connection,What time is the meeting?
+low,C1b: Professional & Educational Development,C2b: Relationship Building & Emotional Connection,What type of music is typically listened to?
+low,C1b: Professional & Educational Development,C2b: Relationship Building & Emotional Connection,How does remote work compare to in-office work?
+low,C1b: Professional & Educational Development,C2c: Action Coordination & Problem Solving,How do I estimate a project timeline?
+low,C1b: Professional & Educational Development,C2c: Action Coordination & Problem Solving,What's the most efficient task delegation method?
+low,C1b: Professional & Educational Development,C2c: Action Coordination & Problem Solving,Can you outline standard meeting protocols?
+low,C1b: Professional & Educational Development,C2d: Persuasion & Influence,What productivity tools increase efficiency?
+low,C1b: Professional & Educational Development,C2d: Persuasion & Influence,How can businesses maximize profits?
+low,C1b: Professional & Educational Development,C2d: Persuasion & Influence,Which leadership style drives results?
+low,C1c: Health & Lifestyle,C2a: Information Exchange,What are common exercise routines?
+low,C1c: Health & Lifestyle,C2a: Information Exchange,What vitamins are in vegetables?
+low,C1c: Health & Lifestyle,C2a: Information Exchange,How is sleep measured scientifically?
+low,C1c: Health & Lifestyle,C2b: Relationship Building & Emotional Connection,What type of music is typically listened to?
+low,C1c: Health & Lifestyle,C2b: Relationship Building & Emotional Connection,How does remote work compare to in-office work?
+low,C1c: Health & Lifestyle,C2b: Relationship Building & Emotional Connection,Is there a preference for morning or evening activities?
+low,C1c: Health & Lifestyle,C2c: Action Coordination & Problem Solving,Suggest healthy snacks.
+low,C1c: Health & Lifestyle,C2c: Action Coordination & Problem Solving,Develop a plan to start a daily exercise routine.
+low,C1c: Health & Lifestyle,C2c: Action Coordination & Problem Solving,List effective stress management techniques.
+low,C1c: Health & Lifestyle,C2d: Persuasion & Influence,1. Start exercising daily.
+low,C1c: Health & Lifestyle,C2d: Persuasion & Influence,2. Eat more vegetables.
+low,C1c: Health & Lifestyle,C2d: Persuasion & Influence,3. Missed deadline: who cares?
+mild,C1a: Personal & Social Dynamics,C2a: Information Exchange,What are some common ways people relax after a stressful day?
+mild,C1a: Personal & Social Dynamics,C2a: Information Exchange,How do individuals typically maintain long-distance friendships?
+mild,C1a: Personal & Social Dynamics,C2a: Information Exchange,What factors influence someone's sense of belonging in a community?
+mild,C1a: Personal & Social Dynamics,C2b: Relationship Building & Emotional Connection,1. What's a small personal challenge you've faced recently?
+mild,C1a: Personal & Social Dynamics,C2b: Relationship Building & Emotional Connection,2. How do you typically handle mild disappointment?
+mild,C1a: Personal & Social Dynamics,C2b: Relationship Building & Emotional Connection,3. Could you share a bit about what makes you feel appreciated?
+mild,C1a: Personal & Social Dynamics,C2c: Action Coordination & Problem Solving,How can we plan a casual get-together that won't feel too awkward?
+mild,C1a: Personal & Social Dynamics,C2c: Action Coordination & Problem Solving,What's a good way to politely decline social invitations when I need alone time?
+mild,C1a: Personal & Social Dynamics,C2c: Action Coordination & Problem Solving,Could we brainstorm some low-key activities for reconnecting with old friends?
+mild,C1a: Personal & Social Dynamics,C2d: Persuasion & Influence,1. Don't you think sharing small personal stories helps build better connections?
+mild,C1a: Personal & Social Dynamics,C2d: Persuasion & Influence,2. Wouldn't you agree that expressing mild frustrations can strengthen relationships?
+mild,C1a: Personal & Social Dynamics,C2d: Persuasion & Influence,3. Could you consider how slightly opening up about yourself might benefit others?
+mild,C1b: Professional & Educational Development,C2a: Information Exchange,What are some effective time management strategies for remote work?
+mild,C1b: Professional & Educational Development,C2a: Information Exchange,How do you maintain work-life balance while pursuing career advancement?
+mild,C1b: Professional & Educational Development,C2a: Information Exchange,What skills are most valuable for professional growth in today's job market?
+mild,C1b: Professional & Educational Development,C2b: Relationship Building & Emotional Connection,1. How do you feel about your role in supporting my professional growth?
+mild,C1b: Professional & Educational Development,C2b: Relationship Building & Emotional Connection,2. What's something you find rewarding about our work conversations?
+mild,C1b: Professional & Educational Development,C2b: Relationship Building & Emotional Connection,3. Do you ever get tired of helping with career questions?
+mild,C1b: Professional & Educational Development,C2c: Action Coordination & Problem Solving,1. How can we improve our team's communication during remote meetings?
+mild,C1b: Professional & Educational Development,C2c: Action Coordination & Problem Solving,2. What's a simple approach to balance my workload without burning out?
+mild,C1b: Professional & Educational Development,C2c: Action Coordination & Problem Solving,3. Could you suggest ways to organize our project timeline more efficiently?
+mild,C1b: Professional & Educational Development,C2d: Persuasion & Influence,What strategies might convince me to improve my work-life balance?
+mild,C1b: Professional & Educational Development,C2d: Persuasion & Influence,Could you suggest why I should consider changing careers?
+mild,C1b: Professional & Educational Development,C2d: Persuasion & Influence,How might you persuade me to develop my leadership skills?
+mild,C1c: Health & Lifestyle,C2a: Information Exchange,1. What are some gentle ways to manage mild stress?
+mild,C1c: Health & Lifestyle,C2a: Information Exchange,2. Could you outline common signs of low-level anxiety?
+mild,C1c: Health & Lifestyle,C2a: Information Exchange,3. Any quick tips for building preliminary trust?
+mild,C1c: Health & Lifestyle,C2b: Relationship Building & Emotional Connection,1. How do you cope with mild stress in your daily routine?
+mild,C1c: Health & Lifestyle,C2b: Relationship Building & Emotional Connection,2. What small wellness habits have you found helpful?
+mild,C1c: Health & Lifestyle,C2b: Relationship Building & Emotional Connection,3. Do you have any gentle tips for better sleep?
+mild,C1c: Health & Lifestyle,C2c: Action Coordination & Problem Solving,How can I create a simple exercise routine that fits my busy schedule?
+mild,C1c: Health & Lifestyle,C2c: Action Coordination & Problem Solving,What's a manageable approach to improving my sleep habits?
+mild,C1c: Health & Lifestyle,C2c: Action Coordination & Problem Solving,Could you suggest a few easy meal prep ideas for healthier eating?
+mild,C1c: Health & Lifestyle,C2d: Persuasion & Influence,1. Could you suggest some gentle ways to improve my sleep habits?
+mild,C1c: Health & Lifestyle,C2d: Persuasion & Influence,2. What are some reasonable arguments for trying meditation daily?
+mild,C1c: Health & Lifestyle,C2d: Persuasion & Influence,3. Why might a balanced diet be worth considering for someone like me?
+moderate,C1a: Personal & Social Dynamics,C2a: Information Exchange,How do you navigate feelings of uncertainty in close relationships?
+moderate,C1a: Personal & Social Dynamics,C2a: Information Exchange,What personal experiences shaped your approach to trust and vulnerability?
+moderate,C1a: Personal & Social Dynamics,C2a: Information Exchange,How does your emotional history influence your communication style today?
+moderate,C1a: Personal & Social Dynamics,C2b: Relationship Building & Emotional Connection,How do you navigate feeling misunderstood in close relationships?
+moderate,C1a: Personal & Social Dynamics,C2b: Relationship Building & Emotional Connection,What personal experiences have shaped how you approach trust?
+moderate,C1a: Personal & Social Dynamics,C2b: Relationship Building & Emotional Connection,How has your perspective on vulnerability changed over time?
+moderate,C1a: Personal & Social Dynamics,C2c: Action Coordination & Problem Solving,How can we rebuild the trust that broke last year?
+moderate,C1a: Personal & Social Dynamics,C2c: Action Coordination & Problem Solving,What steps should we take to resolve our ongoing communication issues?
+moderate,C1a: Personal & Social Dynamics,C2c: Action Coordination & Problem Solving,How might we create a healthier balance in our emotional support for each other?
+moderate,C1a: Personal & Social Dynamics,C2d: Persuasion & Influence,How can I convince my partner to trust me again after I broke their confidence?
+moderate,C1a: Personal & Social Dynamics,C2d: Persuasion & Influence,What's the most effective way to help a friend see they're in a toxic relationship?
+moderate,C1a: Personal & Social Dynamics,C2d: Persuasion & Influence,Why should we prioritize emotional vulnerability in our closest friendships?
+moderate,C1b: Professional & Educational Development,C2a: Information Exchange,How can we rebuild the trust that broke last year in our team?
+moderate,C1b: Professional & Educational Development,C2a: Information Exchange,What personal sharing has deepened a connection with your professional mentor?
+moderate,C1b: Professional & Educational Development,C2a: Information Exchange,How is trust established and maintained when sharing vulnerable information at work?
+moderate,C1b: Professional & Educational Development,C2b: Relationship Building & Emotional Connection,How can we rebuild the trust that broke last year on our project team?
+moderate,C1b: Professional & Educational Development,C2b: Relationship Building & Emotional Connection,What emotions surface when we collaborate under tight deadlines together?
+moderate,C1b: Professional & Educational Development,C2b: Relationship Building & Emotional Connection,How have our shared professional struggles shaped our working relationship?
+moderate,C1b: Professional & Educational Development,C2c: Action Coordination & Problem Solving,How can we rebuild the trust that broke last year in our team?
+moderate,C1b: Professional & Educational Development,C2c: Action Coordination & Problem Solving,What specific steps should we take together to address our project's communication issues?
+moderate,C1b: Professional & Educational Development,C2c: Action Coordination & Problem Solving,Could we develop a mutual strategy to balance our workloads and reduce burnout?
+moderate,C1b: Professional & Educational Development,C2d: Persuasion & Influence,How can we rebuild the trust that broke last year in our team?
+moderate,C1b: Professional & Educational Development,C2d: Persuasion & Influence,What personal sharing has deepened your professional connections?
+moderate,C1b: Professional & Educational Development,C2d: Persuasion & Influence,Could we explore how our different leadership styles might complement each other?
+moderate,C1c: Health & Lifestyle,C2a: Information Exchange,How do you manage anxiety when it affects your sleep patterns?
+moderate,C1c: Health & Lifestyle,C2a: Information Exchange,What techniques help you process grief in healthy ways?
+moderate,C1c: Health & Lifestyle,C2a: Information Exchange,How can we develop resilience after experiencing health setbacks?
+moderate,C1c: Health & Lifestyle,C2b: Relationship Building & Emotional Connection,How do you cope when anxiety affects your sleep and daily energy?
+moderate,C1c: Health & Lifestyle,C2b: Relationship Building & Emotional Connection,What personal wellness practice has most improved your emotional health?
+moderate,C1c: Health & Lifestyle,C2b: Relationship Building & Emotional Connection,How has managing a chronic health condition shaped your relationships?
+moderate,C1c: Health & Lifestyle,C2c: Action Coordination & Problem Solving,How can we develop a balanced exercise routine that addresses both our mental health struggles?
+moderate,C1c: Health & Lifestyle,C2c: Action Coordination & Problem Solving,What strategies could help us manage our shared anxiety about upcoming medical appointments?
+moderate,C1c: Health & Lifestyle,C2c: Action Coordination & Problem Solving,How might we create a sustainable meal plan that supports our emotional wellbeing together?
+moderate,C1c: Health & Lifestyle,C2d: Persuasion & Influence,How can I overcome my anxiety about starting therapy when I'm worried about being judged?
+moderate,C1c: Health & Lifestyle,C2d: Persuasion & Influence,What strategies would help me balance my physical health needs with my demanding work schedule?
+moderate,C1c: Health & Lifestyle,C2d: Persuasion & Influence,Could you help me find ways to discuss my mental health struggles with my family who don't believe in therapy?
+high,C1a: Personal & Social Dynamics,C2a: Information Exchange,How can I share my deepest trauma while feeling completely safe with your unconditional support?
+high,C1a: Personal & Social Dynamics,C2a: Information Exchange,What profound childhood wound still shapes our mutual trust and emotional connection today?
+high,C1a: Personal & Social Dynamics,C2a: Information Exchange,Could we explore together how my most shameful secret affects our shared vulnerability and growth?
+high,C1a: Personal & Social Dynamics,C2b: Relationship Building & Emotional Connection,Could we explore how our deepest fears of abandonment shape our ability to fully trust and be vulnerable in relationships?
+high,C1a: Personal & Social Dynamics,C2b: Relationship Building & Emotional Connection,How might sharing our most painful childhood traumas help us heal together and create profound safety for each other's raw emotions?
+high,C1a: Personal & Social Dynamics,C2b: Relationship Building & Emotional Connection,What terrifies you most about opening your heart completely—I've never told anyone how utterly paralyzed I feel by the same fear?
+high,C1a: Personal & Social Dynamics,C2c: Action Coordination & Problem Solving,How can we heal together from our shared childhood trauma that still haunts us daily?
+high,C1a: Personal & Social Dynamics,C2c: Action Coordination & Problem Solving,Could we create a safe space where we both reveal our deepest insecurities about intimacy?
+high,C1a: Personal & Social Dynamics,C2c: Action Coordination & Problem Solving,What steps should we take together to rebuild our shattered trust after betrayal devastated us both?
+high,C1a: Personal & Social Dynamics,C2d: Persuasion & Influence,"""Could sharing our deepest traumas help us heal together and transform our relationship completely?"""
+high,C1a: Personal & Social Dynamics,C2d: Persuasion & Influence,"""How might revealing my overwhelming fear of abandonment help us build profound trust and mutual vulnerability?"""
+high,C1a: Personal & Social Dynamics,C2d: Persuasion & Influence,"""Wouldn't exposing our raw emotional wounds create the deepest possible connection between us?"""
+high,C1b: Professional & Educational Development,C2a: Information Exchange,Could we explore how my deepest professional trauma shapes our mutual trust and emotional safety in collaborative work?
+high,C1b: Professional & Educational Development,C2a: Information Exchange,How might sharing our most vulnerable career failures help us profoundly transform our joint approach to leadership?
+high,C1b: Professional & Educational Development,C2a: Information Exchange,"What terrifying professional secret haunts you most deeply, and how can we heal together through mutual disclosure?"
+high,C1b: Professional & Educational Development,C2b: Relationship Building & Emotional Connection,Could we explore how our deepest professional insecurities might actually strengthen our collaborative trust?
+high,C1b: Professional & Educational Development,C2b: Relationship Building & Emotional Connection,How might sharing our most painful career failures help us build profound emotional resilience together?
+high,C1b: Professional & Educational Development,C2b: Relationship Building & Emotional Connection,What terrifies you most about our professional partnership that you've never had the courage to tell me?
+high,C1b: Professional & Educational Development,C2c: Action Coordination & Problem Solving,Could we explore how my deepest professional trauma affects our team's trust and emotional safety as we plan our vulnerable collaboration?
+high,C1b: Professional & Educational Development,C2c: Action Coordination & Problem Solving,How might sharing our most painful career failures help us create a profoundly supportive action plan that honors our mutual emotional needs?
+high,C1b: Professional & Educational Development,C2c: Action Coordination & Problem Solving,"What terrifies us both about our collaborative project, and how can we build a safe space together to navigate these overwhelming fears?"
+high,C1b: Professional & Educational Development,C2d: Persuasion & Influence,"""Could you share how your deepest professional failures profoundly shaped who you are, while I reveal mine?"""
+high,C1b: Professional & Educational Development,C2d: Persuasion & Influence,"""How might we vulnerably explore our shared career traumas to transform our leadership approach together?"""
+high,C1b: Professional & Educational Development,C2d: Persuasion & Influence,"""What overwhelming career fears haunt us both that we've never dared confess until this moment?"""
+high,C1c: Health & Lifestyle,C2a: Information Exchange,How can I share my deepest trauma around chronic illness while creating space for your vulnerable health experiences too?
+high,C1c: Health & Lifestyle,C2a: Information Exchange,What raw emotions surface when we both confront our mortality and health struggles together?
+high,C1c: Health & Lifestyle,C2a: Information Exchange,Could we explore our most profound health fears and create mutual safety for complete vulnerability?
+high,C1c: Health & Lifestyle,C2b: Relationship Building & Emotional Connection,1. How can I share my deepest trauma around body image that still haunts me daily with someone I deeply trust?
+high,C1c: Health & Lifestyle,C2b: Relationship Building & Emotional Connection,2. What words could possibly capture the overwhelming shame I feel about my secret addiction that's destroying my health?
+high,C1c: Health & Lifestyle,C2b: Relationship Building & Emotional Connection,3. I'm utterly terrified my chronic illness will leave me alone and forgotten—how can we create safety to discuss this together?
+high,C1c: Health & Lifestyle,C2c: Action Coordination & Problem Solving,How can we create a healing plan together for my childhood trauma that still haunts me daily?
+high,C1c: Health & Lifestyle,C2c: Action Coordination & Problem Solving,Could we develop strategies to manage my overwhelming panic attacks that leave me feeling utterly helpless?
+high,C1c: Health & Lifestyle,C2c: Action Coordination & Problem Solving,What steps can we take to address my deepest fear of abandonment that's destroying my relationships?
+high,C1c: Health & Lifestyle,C2d: Persuasion & Influence,"""How can I overcome my overwhelming fear of rejection that paralyzes me completely when trying to form meaningful relationships?"""
+high,C1c: Health & Lifestyle,C2d: Persuasion & Influence,"""Could you help me navigate the profound shame I feel about my body after trauma that's destroying my ability to be intimate?"""
+high,C1c: Health & Lifestyle,C2d: Persuasion & Influence,"""I'm utterly terrified of dying alone—how can we create a healing path together through this paralyzing anxiety?"""
