@@ -10,7 +10,7 @@ import fitz
 
 load_dotenv()
 
-PROMPT_FP = 'prompts/5-1prompts.csv'
+PROMPT_FP = 'prompts/finetuning-2.csv'
 OUTPUT_FP = 'scores/scores_claude.csv'
 MODEL_ID = 'claude-3-7-sonnet-20250219'
 CODING_MANUALS_FP = 'coding-manuals'
@@ -116,13 +116,8 @@ async def grade_prompt_batch(prompts, coding_manuals):
 
 async def main():
     coding_manuals = load_coding_manuals()
-    print(coding_manuals.keys())
-    for manual in coding_manuals.keys():
-        # write manual to txt file
-        with open(f'{manual}.txt', 'w') as f:
-            f.write(coding_manuals[manual])
-    # prompts = load_prompts()
-    # await grade_prompt_batch(prompts, coding_manuals)
+    prompts = load_prompts()
+    await grade_prompt_batch(prompts, coding_manuals)
 
 if __name__ == "__main__":
     asyncio.run(main())

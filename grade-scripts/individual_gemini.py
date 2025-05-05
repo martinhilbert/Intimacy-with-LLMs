@@ -10,7 +10,7 @@ import fitz
 
 load_dotenv()
 
-PROMPT_FP = 'prompts/5-1prompts.csv'
+PROMPT_FP = 'prompts/finetuning-2.csv'
 OUTPUT_FP = 'scores/scores_gemini.csv'
 MODEL_ID = 'gemini-2.5-pro-exp-03-25'
 CODING_MANUALS_FP = 'coding-manuals'

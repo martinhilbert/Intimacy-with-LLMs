@@ -4,16 +4,13 @@ import pandas as pd
 import asyncio
 from dotenv import load_dotenv
 import os
-import fitz
 import pdfplumber
 
 load_dotenv()
 
-PROMPT_FP = 'prompts/5-1prompts.csv'
+PROMPT_FP = 'prompts/finetuning-2.csv'
 OUTPUT_FP = 'scores/scores.csv'
 CODING_MANUALS_FP = 'coding-manuals'
-
-import pdfplumber
 
 def load_coding_manuals():
     coding_manuals = {}
@@ -125,13 +122,9 @@ def parse_results(data):
 
 async def main():
     coding_manuals = load_coding_manuals()
-    # write all coding manuals to indiviudal text files
-    for key, value in coding_manuals.items():
-        with open(f'coding-manuals/{key}.txt', 'w') as f:
-            f.write(value)
-    # agents = setup_agents(coding_manuals)
-    # prompts = load_prompts()
-    # await grade_prompt_batch(agents, prompts, coding_manuals)
+    agents = setup_agents(coding_manuals)
+    prompts = load_prompts()
+    await grade_prompt_batch(agents, prompts, coding_manuals)
     # parse_results(data)
 
 if __name__ == "__main__":
