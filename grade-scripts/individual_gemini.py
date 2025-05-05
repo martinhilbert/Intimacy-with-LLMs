@@ -46,7 +46,7 @@ def load_coding_manuals():
                 for page in pdf:
                     text += page.get_text()
             coding_manuals[fp.split('.')[0]] = text.strip()
-        return coding_manuals
+    return coding_manuals
 
 def run_agent(prompt, variable, coding_manual):
     system_instr = f"""
@@ -74,7 +74,7 @@ def run_agent(prompt, variable, coding_manual):
             system_instruction=system_instr),
         contents=contents
     )
-
+    
     return response
 
 def load_prompts():
