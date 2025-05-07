@@ -62,9 +62,9 @@ def setup_agents(coding_manuals):
             instructions=f"""
                 You are an expert in content coding through natural language processing.
                 I will give you a prompt and a coding manual defining the variable "{variable}".
-                Your task is to assign a single integer score from 1 to 10 that best reflects the level of this variable in the prompt.
+                Your task is to assign a single integer score from 1 to 4 that best reflects the level of this variable in the prompt.
 
-                - Only return the score (an integer between 1 and 10).
+                - Only return the score (an integer between 1 and 4).
                 - Do not include the prompt in your response.
                 - Do not include any explanation, text, formatting, or extra characters.
                 - Return just the number. Nothing else.
