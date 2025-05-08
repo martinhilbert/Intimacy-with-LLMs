@@ -7,7 +7,7 @@ import asyncio
 from dotenv import load_dotenv
 load_dotenv()
 
-API_KEY = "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"  # Your API key
+API_KEY = "API_KEY"  # Your API key
 MODEL = "anthropic/claude-3-7-sonnet-20250219"
 API_URL = "https://openrouter.ai/api/v1/chat/completions"
 
