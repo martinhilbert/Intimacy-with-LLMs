@@ -25,7 +25,7 @@ import requests
 from requests.exceptions import HTTPError
 
 load_dotenv()
-CLAUDE_API_KEY = os.getenv("CLAUDE_API_KEY") or "sk-api02-kHaklsqklwdjkqndcqwlknqlkwe" #whatever your Claude API is
+CLAUDE_API_KEY = os.getenv("CLAUDE_API_KEY") or "sk-api02-xxxxxxxxxxxxx" #whatever your Claude API is
 client = Anthropic(api_key=CLAUDE_API_KEY)
 
 def load_manual(path):
