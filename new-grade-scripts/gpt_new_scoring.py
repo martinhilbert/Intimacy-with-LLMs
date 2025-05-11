@@ -7,13 +7,12 @@ import asyncio
 from dotenv import load_dotenv
 load_dotenv()
 
-API_KEY = "API_KEY"  # Your API key
-MODEL = "openai/gpt-4o"
+MODEL = "openai/o3-mini"
 API_URL = "https://openrouter.ai/api/v1/chat/completions"
 
 # File paths
-PROMPT_FP = 'prompts/randomized_prompts.csv'
-OUTPUT_FP = 'scores/llama_scores_openrouter.csv'
+PROMPT_FP = 'prompts/redo-scoring.csv'
+OUTPUT_FP = 'scores/gpt_o3_scores.csv'
 CODING_MANUALS_FP = 'coding-manuals'
 
 def load_coding_manuals():
@@ -45,18 +44,21 @@ def load_coding_manuals():
 def send_to_openrouter(messages):
     """Send messages to OpenRouter API and get response"""
     headers = {
-        "Authorization": f"Bearer {API_KEY}",
+        "Authorization": f"Bearer {os.getenv('OPENROUTER_API_KEY')}",
         "Content-Type": "application/json"
     }
     body = {
         "model": MODEL,
         "messages": messages,
         "temperature": 0.1,  # Lower temperature for more consistent scores
-        "max_tokens": 10     # We only need a number response
+        "max_tokens": 30     # We only need a number response
     }
 
+    
     response = requests.post(API_URL, headers=headers, json=body)
     data = response.json()
+
+    print(data['choices'][0])
 
     if "choices" not in data:
         print("OpenRouter API error:", data)
@@ -164,7 +166,9 @@ async def main():
     print(f"Loaded {len(prompts)} prompts")
     
     print("Starting grading process...")
+    # Split prompts into halves
     await grade_prompt_batch(prompts, coding_manuals)
+    # await grade_prompt_batch(prompts[0:], coding_manuals)
     print("Grading complete!")
 
 if __name__ == "__main__":

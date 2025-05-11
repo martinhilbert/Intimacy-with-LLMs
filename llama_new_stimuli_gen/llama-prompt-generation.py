@@ -4,7 +4,7 @@ import os
 import time
 
 # Set your OpenRouter API key
-API_KEY = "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"
+API_KEY = os.getenv("OPENROUTER_API_KEY")
 MODEL = "meta-llama/llama-4-maverick:free"
 API_URL = "https://openrouter.ai/api/v1/chat/completions"
 

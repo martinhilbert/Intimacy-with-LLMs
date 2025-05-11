@@ -5,15 +5,15 @@ import os
 import time
 import asyncio
 from dotenv import load_dotenv
+
+
 load_dotenv()
 
-API_KEY = "API_KEY"  # Your API key
 MODEL = "anthropic/claude-3-7-sonnet-20250219"
 API_URL = "https://openrouter.ai/api/v1/chat/completions"
 
-# File paths
-PROMPT_FP = 'prompts/randomized_prompts.csv'
-OUTPUT_FP = 'scores/llama_scores_openrouter.csv'
+PROMPT_FP = 'prompts/redo-scoring.csv'
+OUTPUT_FP = 'scores/claude-scores.csv'
 CODING_MANUALS_FP = 'coding-manuals'
 
 def load_coding_manuals():
@@ -45,7 +45,7 @@ def load_coding_manuals():
 def send_to_openrouter(messages):
     """Send messages to OpenRouter API and get response"""
     headers = {
-        "Authorization": f"Bearer {API_KEY}",
+        "Authorization": f"Bearer {os.getenv('OPENROUTER_API_KEY')}",
         "Content-Type": "application/json"
     }
     body = {
