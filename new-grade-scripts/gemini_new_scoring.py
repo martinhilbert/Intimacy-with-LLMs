@@ -12,7 +12,7 @@ API_URL = "https://openrouter.ai/api/v1/chat/completions"
 
 # File paths
 PROMPT_FP = 'prompts/redo-scoring.csv'
-OUTPUT_FP = 'scores/gemini_scores.csv'
+OUTPUT_FP = 'scores/llama_scores.csv'
 CODING_MANUALS_FP = 'coding-manuals'
 
 def load_coding_manuals():

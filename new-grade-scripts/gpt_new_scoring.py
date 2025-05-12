@@ -7,12 +7,12 @@ import asyncio
 from dotenv import load_dotenv
 load_dotenv()
 
-MODEL = "openai/o3-mini"
+MODEL = "openai/gpt-4o"
 API_URL = "https://openrouter.ai/api/v1/chat/completions"
 
 # File paths
 PROMPT_FP = 'prompts/redo-scoring.csv'
-OUTPUT_FP = 'scores/gpt_o3_scores.csv'
+OUTPUT_FP = 'scores/gpt_4o_scores.csv'
 CODING_MANUALS_FP = 'coding-manuals'
 
 def load_coding_manuals():
@@ -54,17 +54,33 @@ def send_to_openrouter(messages):
         "max_tokens": 30     # We only need a number response
     }
 
-    
-    response = requests.post(API_URL, headers=headers, json=body)
-    data = response.json()
-
-    print(data['choices'][0])
-
-    if "choices" not in data:
-        print("OpenRouter API error:", data)
-        raise ValueError("Missing 'choices' in API response.")
-
-    return data["choices"][0]["message"]["content"]
+    try:
+        response = requests.post(API_URL, headers=headers, json=body)
+        response.raise_for_status()  # Raise an exception for 4XX/5XX responses
+        data = response.json()
+        
+        # Debug output to see what we're getting back
+        print(f"API Response status: {response.status_code}")
+        print(f"Response data: {data}")
+        
+        if "choices" not in data or not data["choices"]:
+            print("Error: No choices in API response.")
+            return None
+            
+        content = data["choices"][0]["message"]["content"]
+        print(f"Raw content: '{content}'")
+        return content
+        
+    except requests.exceptions.RequestException as e:
+        print(f"API request failed: {e}")
+        return None
+    except KeyError as e:
+        print(f"Could not extract content from API response: {e}")
+        print(f"API Response: {data}")
+        return None
+    except Exception as e:
+        print(f"Unexpected error: {e}")
+        return None
 
 def run_agent(prompt, variable, coding_manual):
     """Run agent to score a prompt based on the coding manual"""
@@ -96,11 +112,35 @@ def run_agent(prompt, variable, coding_manual):
     
     try:
         response = send_to_openrouter(messages)
+        if response is None:
+            print(f"Failed to get a valid response for {variable}")
+            return -1
+            
         # Try to extract just the number from the response
         cleaned_response = response.strip()
-        score = int(float(cleaned_response))
+        print(f"Cleaned response: '{cleaned_response}'")
+        
+        # Try to handle various formats the model might return
+        try:
+            # First try to parse as int
+            score = int(cleaned_response)
+        except ValueError:
+            try:
+                # Then try to parse as float and convert to int
+                score = int(float(cleaned_response))
+            except ValueError:
+                # If that fails, try to extract digits
+                import re
+                digits = re.findall(r'\d', cleaned_response)
+                if digits:
+                    score = int(digits[0])  # Take the first digit found
+                else:
+                    print(f"Could not extract number from '{cleaned_response}'")
+                    return -1
+        
         # Ensure score is within range 1-4
         score = max(1, min(4, score))
+        print(f"Final score for {variable}: {score}")
         return score
     except Exception as e:
         print(f"Error getting score for {variable}: {str(e)}")
@@ -166,9 +206,7 @@ async def main():
     print(f"Loaded {len(prompts)} prompts")
     
     print("Starting grading process...")
-    # Split prompts into halves
     await grade_prompt_batch(prompts, coding_manuals)
-    # await grade_prompt_batch(prompts[0:], coding_manuals)
     print("Grading complete!")
 
 if __name__ == "__main__":
