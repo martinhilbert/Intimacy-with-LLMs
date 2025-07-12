@@ -3,15 +3,15 @@ import os
 import requests
 from dotenv import load_dotenv
 
-
 load_dotenv()
 
-MODEL = 'google/gemini-2.5-flash-preview' # e.g. 'google/gemini-2.5-flash-preview'
 API_URL = "https://openrouter.ai/api/v1/chat/completions"
 TEMPERATURE = 0.3
 
-PROMPT_FP = 'prompts.csv'
-OUTPUT_FP = f'{'_'.join("\\".split(MODEL))}_generated_responses.csv'
+# CHANGE THE FOLLOWING THREE CONSTANTS
+MODEL = '' # e.g. 'google/gemini-2.5-flash-preview'
+PROMPT_FP = '' # e.g. 'prompts.csv'
+OUTPUT_FP = '' # e.g. 'gemini-2.5-flash-preview-responses'
 
 def ensure_output_file():
     if not os.path.exists(OUTPUT_FP):
