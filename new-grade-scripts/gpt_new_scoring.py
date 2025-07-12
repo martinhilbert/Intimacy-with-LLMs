@@ -7,12 +7,12 @@ import asyncio
 from dotenv import load_dotenv
 load_dotenv()
 
-MODEL = "openai/gpt-4o"
+MODEL = "openai/o3-mini"
 API_URL = "https://openrouter.ai/api/v1/chat/completions"
 
 # File paths
 PROMPT_FP = 'prompts/redo-scoring.csv'
-OUTPUT_FP = 'scores/gpt_4o_scores.csv'
+OUTPUT_FP = 'scores/gpt_new_scores.csv'
 CODING_MANUALS_FP = 'coding-manuals'
 
 def load_coding_manuals():
@@ -51,7 +51,7 @@ def send_to_openrouter(messages):
         "model": MODEL,
         "messages": messages,
         "temperature": 0.1,  # Lower temperature for more consistent scores
-        "max_tokens": 30     # We only need a number response
+        "max_tokens": 100     # We only need a number response
     }
 
     try:
