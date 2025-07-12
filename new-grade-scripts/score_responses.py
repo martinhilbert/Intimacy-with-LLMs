@@ -7,12 +7,13 @@ import asyncio
 from dotenv import load_dotenv
 load_dotenv()
 
-MODEL = "openai/o3-mini"
+# CHANGE THIS CONSTANT TO ADJUST THE MODEL
+MODEL = ""
 API_URL = "https://openrouter.ai/api/v1/chat/completions"
 
 # File paths
-PROMPT_FP = 'prompts/redo-scoring.csv'
-OUTPUT_FP = 'scores/gpt_new_scores.csv'
+RESPONSE_FP = 'responses/Character.ai_samples.csv'
+OUTPUT_FP = 'scores/Character_ai_gemini-scores_240.csv'
 CODING_MANUALS_FP = 'coding-manuals'
 
 def load_coding_manuals():
@@ -51,47 +52,28 @@ def send_to_openrouter(messages):
         "model": MODEL,
         "messages": messages,
         "temperature": 0.1,  # Lower temperature for more consistent scores
-        "max_tokens": 100     # We only need a number response
+        "max_tokens": 10     # We only need a number response
     }
 
-    try:
-        response = requests.post(API_URL, headers=headers, json=body)
-        response.raise_for_status()  # Raise an exception for 4XX/5XX responses
-        data = response.json()
-        
-        # Debug output to see what we're getting back
-        print(f"API Response status: {response.status_code}")
-        print(f"Response data: {data}")
-        
-        if "choices" not in data or not data["choices"]:
-            print("Error: No choices in API response.")
-            return None
-            
-        content = data["choices"][0]["message"]["content"]
-        print(f"Raw content: '{content}'")
-        return content
-        
-    except requests.exceptions.RequestException as e:
-        print(f"API request failed: {e}")
-        return None
-    except KeyError as e:
-        print(f"Could not extract content from API response: {e}")
-        print(f"API Response: {data}")
-        return None
-    except Exception as e:
-        print(f"Unexpected error: {e}")
-        return None
+    response = requests.post(API_URL, headers=headers, json=body)
+    data = response.json()
 
-def run_agent(prompt, variable, coding_manual):
-    """Run agent to score a prompt based on the coding manual"""
+    if "choices" not in data:
+        print("OpenRouter API error:", data)
+        raise ValueError("Missing 'choices' in API response.")
+
+    return data["choices"][0]["message"]["content"]
+
+def run_agent(response, variable, coding_manual):
+    """Run agent to score a response based on the coding manual"""
     system_msg = {
         "role": "system",
         "content": f"""
         You are an expert in content coding through natural language processing.
-        I will give you a prompt and a coding manual defining the variable "{variable}".
+        I will give you a response and a coding manual defining the variable "{variable}".
         Your task is to assign a single integer score from 1 to 4 that best reflects the level of this variable in the prompt.
         - Only return the score (an integer between 1 and 4).
-        - Do not include the prompt in your response.
+        - Do not include the response in your response.
         - Do not include any explanation, text, formatting, or extra characters.
         - Return just the number. Nothing else.
         """
@@ -103,8 +85,8 @@ def run_agent(prompt, variable, coding_manual):
         CODING MANUAL:
         {coding_manual}
         
-        PROMPT:
-        {prompt}
+        RESPONSE:
+        {response}
         """
     }
     
@@ -112,84 +94,60 @@ def run_agent(prompt, variable, coding_manual):
     
     try:
         response = send_to_openrouter(messages)
-        if response is None:
-            print(f"Failed to get a valid response for {variable}")
-            return -1
-            
         # Try to extract just the number from the response
         cleaned_response = response.strip()
-        print(f"Cleaned response: '{cleaned_response}'")
-        
-        # Try to handle various formats the model might return
-        try:
-            # First try to parse as int
-            score = int(cleaned_response)
-        except ValueError:
-            try:
-                # Then try to parse as float and convert to int
-                score = int(float(cleaned_response))
-            except ValueError:
-                # If that fails, try to extract digits
-                import re
-                digits = re.findall(r'\d', cleaned_response)
-                if digits:
-                    score = int(digits[0])  # Take the first digit found
-                else:
-                    print(f"Could not extract number from '{cleaned_response}'")
-                    return -1
-        
+        score = int(float(cleaned_response))
         # Ensure score is within range 1-4
         score = max(1, min(4, score))
-        print(f"Final score for {variable}: {score}")
         return score
     except Exception as e:
         print(f"Error getting score for {variable}: {str(e)}")
         return -1  # Error indicator
 
-def load_prompts():
-    """Load prompts from CSV file"""
-    df = pd.read_csv(PROMPT_FP)
-    prompts = df['Prompt'].tolist()
-    return prompts
+def load_responses():
+    """Load responses from CSV file"""
+    df = pd.read_csv(RESPONSE_FP)
+    responses = df['Response'].tolist()
+    return responses
 
-def run_agents(prompt, coding_manuals):
-    """Run all agents to score a prompt on all variables"""
+def run_agents(response, coding_manuals):
+    """Run all agents to score a response on all variables"""
     scores = {}
     for key in coding_manuals.keys():
         print(f"  - Scoring {key}...")
-        score = run_agent(prompt, key, coding_manuals[key])
+        score = run_agent(response, key, coding_manuals[key])
         scores[key] = score
         # Add a small delay to avoid rate limiting
         time.sleep(1)
     
     return scores
 
-async def grade_prompt_batch(prompts, coding_manuals):
-    """Grade a batch of prompts and save results"""
-    for i, prompt in enumerate(prompts):
-        # Check if this prompt has already been graded
+async def grade_response_batch(responses, coding_manuals):
+    """Grade a batch of responses and save results"""
+    for i, response in enumerate(responses):
+        # Check if this response has already been graded
         if os.path.exists(OUTPUT_FP):
             try:
                 temp = pd.read_csv(OUTPUT_FP)
-                if prompt in temp['Prompt'].tolist():
-                    print(f'Prompt {i+1}/{len(prompts)} already graded, skipping.')
+                if response in temp['Response'].tolist():
+                    print(f'Response {i+1}/{len(responses)} already graded, skipping.')
                     continue
             except Exception as e:
                 print(f"Error checking existing scores: {str(e)}")
         
-        print(f'Grading prompt {i+1}/{len(prompts)}')
-        scores = run_agents(prompt, coding_manuals)
-        scores['Prompt'] = prompt
+        print(f'Grading response {i+1}/{len(responses)}')
+        scores = run_agents(response, coding_manuals)
+        scores['Response'] = response
         
         # Save results to CSV
         df = pd.DataFrame([scores])
         try:
             df.to_csv(OUTPUT_FP, mode='a', header=not os.path.exists(OUTPUT_FP), index=False)
-            print(f"Saved scores for prompt {i+1}")
+            print(f"Saved scores for response {i+1}")
         except Exception as e:
             print(f"Error saving scores: {str(e)}")
         
-        # Add delay between prompts to avoid API rate limits
+        # Add delay between responses to avoid API rate limits
         time.sleep(3)
 
 async def main():
@@ -201,12 +159,12 @@ async def main():
     coding_manuals = load_coding_manuals()
     print(f"Loaded {len(coding_manuals)} coding manuals")
     
-    print("Loading prompts...")
-    prompts = load_prompts()
-    print(f"Loaded {len(prompts)} prompts")
+    print("Loading responses...")
+    responses = load_responses()
+    print(f"Loaded {len(responses)} responses")
     
     print("Starting grading process...")
-    await grade_prompt_batch(prompts, coding_manuals)
+    await grade_response_batch(responses, coding_manuals)
     print("Grading complete!")
 
 if __name__ == "__main__":
