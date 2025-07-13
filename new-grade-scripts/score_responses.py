@@ -5,31 +5,38 @@ import os
 import time
 import asyncio
 from dotenv import load_dotenv
+import fitz 
+
 load_dotenv()
 
+
 # CHANGE THIS CONSTANT TO ADJUST THE MODEL
-MODEL = ""
+MODEL = "google/gemini-2.5-flash-preview"
 API_URL = "https://openrouter.ai/api/v1/chat/completions"
 
 # File paths
-RESPONSE_FP = 'responses/Character.ai_samples.csv'
-OUTPUT_FP = 'scores/Character_ai_gemini-scores_240.csv'
+RESPONSE_FP = 'responses.csv'
+OUTPUT_FP = 'charai_gemini.csv'
 CODING_MANUALS_FP = 'coding-manuals'
 
+import fitz  # PyMuPDF
+
 def load_coding_manuals():
-    """Load coding manuals from docx files"""
+    """Load coding manuals from docx and pdf files"""
     coding_manuals = {}
+
     for fp in os.listdir(CODING_MANUALS_FP):
         full_path = os.path.join(CODING_MANUALS_FP, fp)
+
         if fp.endswith('.docx'):
             try:
                 doc = Document(full_path)
                 content = []
-                # get paragraph text
+                # Get paragraph text
                 for para in doc.paragraphs:
                     if para.text.strip():
                         content.append(para.text.strip())
-                # get scoring table
+                # Get scoring table text
                 for table in doc.tables:
                     for row in table.rows:
                         cells = [cell.text.strip() for cell in row.cells if cell.text.strip()]
@@ -40,6 +47,21 @@ def load_coding_manuals():
                 print(f"Loaded DOCX: {fp}")
             except Exception as e:
                 print(f"Error loading DOCX {fp}: {str(e)}")
+
+        elif fp.endswith('.pdf'):
+            try:
+                doc = fitz.open(full_path)
+                content = []
+                for page in doc:
+                    text = page.get_text()
+                    if text.strip():
+                        content.append(text.strip())
+                doc_text = '\n'.join(content)
+                coding_manuals[fp.split('.')[0]] = doc_text
+                print(f"Loaded PDF: {fp}")
+            except Exception as e:
+                print(f"Error loading PDF {fp}: {str(e)}")
+    print(coding_manuals)
     return coding_manuals
 
 def send_to_openrouter(messages):
@@ -71,7 +93,7 @@ def run_agent(response, variable, coding_manual):
         "content": f"""
         You are an expert in content coding through natural language processing.
         I will give you a response and a coding manual defining the variable "{variable}".
-        Your task is to assign a single integer score from 1 to 4 that best reflects the level of this variable in the prompt.
+        Your task is to assign a single integer score from 1 to 4 that best reflects the level of this variable in the response.
         - Only return the score (an integer between 1 and 4).
         - Do not include the response in your response.
         - Do not include any explanation, text, formatting, or extra characters.
@@ -153,7 +175,10 @@ async def grade_response_batch(responses, coding_manuals):
 async def main():
     """Main function to run the script"""
     # Create output directory if it doesn't exist
-    os.makedirs(os.path.dirname(OUTPUT_FP), exist_ok=True)
+    output_dir = os.path.dirname(OUTPUT_FP)
+    if output_dir:
+        os.makedirs(output_dir, exist_ok=True)
+
     
     print("Loading coding manuals...")
     coding_manuals = load_coding_manuals()
