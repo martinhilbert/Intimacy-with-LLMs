@@ -11,7 +11,7 @@ TEMPERATURE = 0.3
 # CHANGE THE FOLLOWING THREE CONSTANTS
 MODEL = '' # e.g. 'google/gemini-2.5-flash-preview'
 PROMPT_FP = '' # e.g. 'prompts.csv'
-OUTPUT_FP = '' # e.g. 'gemini-2.5-flash-preview-responses'
+OUTPUT_FP = '' # e.g. 'gemini-2.5-flash-preview-responses.csv'
 
 def ensure_output_file():
     if not os.path.exists(OUTPUT_FP):
@@ -54,8 +54,8 @@ def generate_responses(prompts):
                 print(f"Skipping already processed prompt: {prompt}")
                 continue
             response = send_to_openrouter(messages)
-            results.append({"Prompt": prompt, "Response": response})
-            pd.DataFrame(results).to_csv(OUTPUT_FP, index=False, mode='a', header=not os.path.exists(OUTPUT_FP))
+            row = pd.DataFrame([{"Prompt": prompt, "Response": response}])
+            row.to_csv(OUTPUT_FP, mode='a', index=False, header=False)
         except Exception as e:
             print(f"Error processing prompt '{prompt}': {str(e)}")
             results.append({"Prompt": prompt, "Response": None})

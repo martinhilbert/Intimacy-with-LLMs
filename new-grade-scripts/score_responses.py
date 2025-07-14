@@ -11,7 +11,8 @@ load_dotenv()
 
 
 # CHANGE THIS CONSTANT TO ADJUST THE MODEL
-MODEL = "google/gemini-2.5-flash-preview"
+MODEL = "google/gemini-2.5-flash-preview" 
+# MODEL = "anthropic/claude-3-7-sonnet-20250219"
 API_URL = "https://openrouter.ai/api/v1/chat/completions"
 
 # File paths
