@@ -1,8 +1,8 @@
-from agents import Agent, Runner
+#from agents import Agent, Runner
 from docx import Document
 import pandas as pd
 import asyncio
-from google import genai
+#from google import genai
 from dotenv import load_dotenv
 import os
 import anthropic
@@ -10,8 +10,8 @@ import fitz
 
 load_dotenv()
 
-PROMPT_FP = 'prompts/finetuning-2.csv'
-OUTPUT_FP = 'scores/scores_claude.csv'
+PROMPT_FP = 'responses/gpt-3.5-turbo-instruct-gen.csv'
+OUTPUT_FP = 'scores/gpt-3.5-turbo-instruct-score.csv' 
 MODEL_ID = 'claude-3-7-sonnet-20250219'
 CODING_MANUALS_FP = 'coding-manuals'
 

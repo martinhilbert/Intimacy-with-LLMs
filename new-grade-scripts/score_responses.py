@@ -11,13 +11,18 @@ load_dotenv()
 
 
 # CHANGE THIS CONSTANT TO ADJUST THE MODEL
+<<<<<<< HEAD
 MODEL = "google/gemini-2.5-flash-preview" 
 # MODEL = "anthropic/claude-3-7-sonnet-20250219"
+=======
+#
+MODEL = "google/gemini-2.5-flash"
+>>>>>>> ee0d7596 (Save local changes before pull)
 API_URL = "https://openrouter.ai/api/v1/chat/completions"
 
 # File paths
-RESPONSE_FP = 'responses.csv'
-OUTPUT_FP = 'charai_gemini.csv'
+RESPONSE_FP = 'responses_from_stimuli/gpt-4-0613-responses.csv'
+OUTPUT_FP = 'gemini_scores/gpt-4-0613-scored.csv'
 CODING_MANUALS_FP = 'coding-manuals'
 
 import fitz  # PyMuPDF

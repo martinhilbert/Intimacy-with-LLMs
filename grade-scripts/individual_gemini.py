@@ -1,17 +1,17 @@
-from agents import Agent, Runner
+#from agents import Agent, Runner
 from docx import Document
 import pandas as pd
 import asyncio
 from google import genai
 from dotenv import load_dotenv
-from google.genai import types
+#from google.genai import types
 import os
 import fitz
 
 load_dotenv()
 
-PROMPT_FP = 'prompts/finetuning-2.csv'
-OUTPUT_FP = 'scores/scores_gemini.csv'
+PROMPT_FP = 'responses/gpt-3.5-turbo-instruct-gen.csv'
+OUTPUT_FP = 'scores/gpt-3.5-turbo-instruct-gen-score.csv'
 MODEL_ID = 'gemini-2.5-pro-exp-03-25'
 CODING_MANUALS_FP = 'coding-manuals'
 
