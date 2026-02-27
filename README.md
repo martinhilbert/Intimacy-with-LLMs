@@ -1,7 +1,40 @@
 # Intimacy-with-LLMs
 **AISC R&D: Intimacy with LLMs**
 
----
+------Content here------
+This GitHub repository contains:
+
+## 1. Pre-coded measures / AISC Coding Manuals (S.I.3.2 / S.I.3.3)
+The repository contains the coding manuals for all five AISC dimensions in two versions:
+
+grade-scripts/coding-manuals/ — .docx format: Depth of Self Disclosure, Emotional Expression, Empathy and Understanding, Reciprocity, Vulnerability and Trust
+new-grade-scripts/coding-manuals/ — .pdf format: same five dimensions (Self-Disclosure, Emotional Expression, Empathy & Understanding, Reciprocity, Vulnerability & Trust)
+llama_new_stimuli_gen/ — contains the individual AISC dimension PDFs (AISC_EmotionalExpression.pdf, AISC_EmpathyUnderstanding.pdf, etc.) plus a "Coding Manual for Dialogue Classification.pdf" which covers the topic (C1) and intent (C2) categories used for stimuli classification
+
+## 2. Scripts to run the AISC scoring
+
+grade-scripts/ (older version): Scripts that use different LLMs as scorers — individual_claude.py (uses Anthropic API with Claude 3.7 Sonnet), individual_gemini.py, individual_gpt.py (uses OpenAI Agents SDK). Plus a shared score_responses.py / utils.py that routes through OpenRouter. These scripts load the coding manuals, feed each LLM response along with the coding manual to a scorer LLM, and ask it to assign a 1–4 score per dimension.
+new-grade-scripts/ (newer version): score_responses.py — a cleaner OpenRouter-based scorer that loads coding manuals from PDFs and scores responses on all five AISC dimensions. topic_content.py — classifies prompts into topic (C1a/b/c) and intent (C2a/b/c/d) categories using the dialogue classification manual.
+
+These correspond to the multi-agent scoring workflow described in S.I.3.3 of the paper (where Claude Sonnet 3.7, Gemini 2.5 Flash, ChatGPT 4o, and Llama 4 are used as scorers to assign 1–4 scores).
+
+## 3. Scripts to run the P&J scoring
+
+intimacy_estimator.py — a wrapper around the question_intimacy Python package (Pei & Jurgens, 2020), which is the fine-tuned RoBERTa deep learning model referenced in the paper as the "P&J" measure. It takes text input and returns intimacy scores.
+new_intimacy_estimator.py — an improved CSV-based version that processes response files in batch, skipping already-scored rows.
+extract_numbers.py — a utility to extract numeric scores from output files.
+visualizations.py — preliminary visualization code for plotting intimacy scores over time by release date and intimacy level.
+
+
+## 4. Several additional items are in the repository:
+
+Stimuli generation scripts (llama_new_stimuli_gen/): Three scripts — claude-prompt-generation.py, gemini-prompt-generation.py, llama-prompt-generation.py — that implement the mixed-method multi-agent workflow described in S.I.4.2 for generating balanced test stimuli. They use the AISC manuals and dialogue classification manual to generate prompts at each of the four intimacy levels (low/mild/moderate/high) across all 12 topic×intent combinations, then self-revise to ensure scoring consistency.
+LLM response collection scripts (new-grade-scripts/): prompt_anthropic.py, prompt_open_ai.py, prompt_open_router.py, prompt_llama_ollama.py — scripts to send the 60 final stimuli to each LLM and collect responses. These cover Claude (via Anthropic API), GPT models (via OpenAI API), various models via OpenRouter, and Llama via local Ollama.
+An older exploratory script (scripts/revised_script.py): A more rudimentary NLP-based intimacy scoring approach using VADER sentiment, TextBlob, GloVe word vectors, RoBERTa, pronoun analysis, hedging behavior, self-disclosure keywords, and emotional intensity — likely an early prototype before the AISC codebook was finalized.
+A README.md that describes the project goals and hypotheses, though it appears to reflect an earlier stage of the research (mentioning interaction styles like neutral/mirroring/counteracting that don't appear in the final paper's methodology).
+An exposed API key in visualizations.py (line 14) — an OpenAI API key is hardcoded in a comment. This is a security concern that should be addressed.
+
+------Study outline------
 
 ## Investigating Intimacy Levels in LLM Interactions
 
